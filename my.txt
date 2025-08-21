@@ -1,0 +1,2405 @@
+this is a vacation class django project , i have to integrate a face-recognition based attendence system for students in this project , project details and structure is :                                                                COPYVACASYVIBE
+├── copyvacasyenv
+├── vacasycopy
+│   ├── adminapp
+│   │   ├── __pycache__
+│   │   ├── migrations
+│   │   ├── templates
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── homeapp
+│   │   ├── __pycache__
+│   │   ├── migrations
+│   │   ├── templates
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── form.py
+│   │   ├── models.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── parentapp
+│   │   ├── __pycache__
+│   │   ├── migrations
+│   │   ├── templates
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── teacherapp
+│   │   ├── __pycache__
+│   │   ├── migrations
+│   │   ├── templates
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── tests.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── __pycache__
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+├── media
+│   ├── category_images
+│   ├── certificate
+│   ├── child_image
+│   ├── teacher_image
+├── static
+├── db.sqlite3
+└── manage.py
+admin can add course category , teacher , teacher approve , payment view ,                                       
+adminapp/views.py : admin can add course category , teacher , teacher approve , payment view ,
+
+from django.shortcuts import render, redirect
+from .forms import*
+from .models import*
+from django.contrib import messages
+from homeapp.models import*
+from parentapp.models import*
+# Create your views here.
+def adminhomes(request):
+    return render(request,'adminhome.html')
+
+
+def viewpayments(request):
+    # Get all payment records with related data using select_related for optimization
+    payments = adminpayment.objects.select_related(
+        'entrolment',
+        'entrolment__child',
+        'entrolment__child__parent_id',
+        'entrolment__category',
+        'entrolment__batch_id'
+    ).all().order_by('-date')  # Order by date descending
+    
+    context = {
+        'adminpayment': payments,
+    }
+    
+    return render(request, 'viewpayment.html', context)
+
+def categories(request):
+    if request.method=="GET":
+        form=categoryForm()
+        categories=category.objects.all()
+        return render(request,'category.html',{'form':form,'categories':categories})
+    else:
+        form=categoryForm(request.POST, request.FILES)
+        print(form.errors)
+        if form.is_valid():
+            form.save()
+            categories=category.objects.all()
+            messages.success(request, 'Category added successfully!')
+            form=categoryForm()
+            return render(request,'category.html',{'form':form,'categories':categories})
+        else:
+            messages.error(request, 'There was an error adding the category. Please try again.')
+            print("Form is not valid")
+            print(form.errors)
+            return render(request,'category.html',{'form':form})
+        
+def deletecategory(request,id):
+      category.objects.filter(id=id).delete()
+      form=categoryForm()
+      categories=category.objects.all()
+      return render(request,'category.html',{'form':form,'categories':categories})
+
+
+def activity(request):
+    if request.method=="GET":
+        form=activitiesForm(request.POST)
+        activity_list=activities.objects.all()
+        return render(request,'activities.html',{'form':form,'activity':activity_list})
+    else:
+        form=activitiesForm(request.POST)
+        print(form.errors)
+        if form.is_valid():
+            form.save()
+            activity_list=activities.objects.all()
+            messages.success(request, 'Activity added successfully!')
+            form=activitiesForm()
+            return render(request,'activities.html',{'form':form,'activity':activity_list})
+        else:
+            messages.error(request, 'There was an error adding the activity. Please try again.')
+            print("Form is not valid")
+            print(form.errors)
+            return render(request,'activities.html',{'form':form})
+
+        
+def deleteactivity(request,id):
+      activities.objects.filter(id=id).delete()
+      form=activitiesForm()
+      activity_list=activities.objects.all()
+      return render(request,'activities.html',{'form':form,'activity':activity_list})
+def manageteacher(request):
+    if request.method=="GET":
+        teachers=teacher.objects.filter(status='pending')
+        return render(request,'teacher.html',{'teachers':teachers})
+def approveteacher(request,id):
+        teacher.objects.filter(id=id).update(status="approve")
+        teachers=teacher.objects.filter(status='pending')
+        return render(request,'teacher.html',{'teachers':teachers})
+def approvedteacher(request):
+    if request.method=="GET":
+        teachers=teacher.objects.filter(status='approve')
+        return render(request,'approvedteacher.html',{'teachers':teachers})
+def rejectteacher(request,id):
+        teacherdata=teacher.objects.get(id=id)
+        login_id=teacherdata.login_id_id
+        teacher.objects.get(id=id).delete()
+        login.objects.filter(id=login_id).delete()
+        teachers=teacher.objects.filter(status='approve')
+        return render(request,'teacher.html',{'teachers':teachers})
+
+
+adminapp/models.py : 
+from django.db import models
+
+
+# Create your models here.
+
+class category(models.Model):
+    category_name = models.CharField(max_length=50)
+    category_image= models.ImageField(upload_to='category_images/')
+   
+    def __str__(self):
+        return self.category_name
+    
+class activities(models.Model):
+    title = models.CharField(max_length=50)
+    description= models.TextField(max_length=400)
+    posted_on= models.DateTimeField()
+    contact_no= models.BigIntegerField()
+    email= models.EmailField(max_length=20)
+   
+    def __str__(self):
+        return self.title
+
+
+homeapp/views.py :homeapp contains the parent , teacher register , logins etc.
+
+from django.shortcuts import render,redirect
+from homeapp.form import *
+from parentapp.models import*
+from adminapp.models import*
+from django.db.models import Avg, Count
+from django.db.models import Prefetch
+# Create your views here.
+from django.db.models import Avg, Count
+
+
+def index(request):
+    # Get all teachers with their average rating and review count
+    teachers = teacher.objects.annotate(
+        average_rating=Avg('teacherreview__rating'),
+        review_count=Count('teacherreview')
+    ).prefetch_related(
+        Prefetch('teacherreview_set', 
+                queryset=TeacherReview.objects.select_related('parent', 'child'),
+                to_attr='reviews')
+    ).select_related('category')
+    
+    # Get all categories to display fees
+   
+    
+    # Prepare teacher data
+    teacher_list = []
+    for t in teachers:
+        teacher_data = {
+            'teacher': t,
+           
+            'average_rating': t.average_rating or 0,
+            'review_count': t.review_count,
+            'reviews': t.reviews,
+            'recent_review': t.reviews[0] if t.reviews else None
+        }
+        teacher_list.append(teacher_data)
+    print(teacher_list)
+    context = {
+        'teacher_list': teacher_list,
+        # ... your other context data ...
+    }
+    return render(request, 'index.html', context)
+def about(request):
+    return render(request,'about.html')
+
+def contact(request):
+    return render(request,'contactus.html')
+
+def teacherreg(request):
+    if request.method == "GET":
+        form = TeacherRegForm()
+        return render(request, 'teacherreg.html', {'form': form})
+    else:
+        form = TeacherRegForm(request.POST, request.FILES)
+        if form.is_valid():
+            email = form.cleaned_data['email']
+            password = form.cleaned_data['password']
+            login_data = login(email=email, password=password, usertype="teacher")
+            login_data.save()
+            last_inserted_id = login_data.id
+            obj = form.save(commit=False)
+            obj.login_id_id = last_inserted_id
+            obj.save()
+            last_inserted_id = obj.id
+ 
+            message = "Registration successful!"
+            print(f"Registration successful for email: {email}")
+            return render(request, "index.html", {'message': message})
+        else:
+            print("Form errors:", form.errors)
+            return render(request, 'teacherreg.html', {'form': form})
+        
+    
+def parentreg(request):
+    if request.method == "GET":
+        form = ParentRegForm()
+        return render(request, 'parentreg.html', {'form': form})
+    else:
+        form = ParentRegForm(request.POST, request.FILES)
+        if form.is_valid():
+            email = form.cleaned_data['email']
+            password = form.cleaned_data['password']
+            login_data = login(email=email, password=password, usertype="parent")
+            login_data.save()
+            last_inserted_id = login_data.id
+            obj = form.save(commit=False)
+            obj.login_id_id = last_inserted_id
+            obj.save()
+            last_inserted_id = obj.id
+ 
+            message = "Registration successful!"
+            print(f"Registration successful for email: {email}")
+            return render(request, "index.html", {'message': message})
+        else:
+            print("Form errors:", form.errors)
+            return render(request, 'parentreg.html', {'form': form})
+
+def logins(request):
+    if request.method=="POST":
+        formuser=loginForms()    
+        email = request.POST.get('email')
+        print(email)
+        password = request.POST.get('password')
+        print(password)
+        if login.objects.filter(email=email,password=password).exists():
+            print("insiden login exist")
+            userdetail=login.objects.get(email=email,password=password)
+            login_id=userdetail.id
+            print(login_id)
+
+            if(userdetail.usertype=='admin'):
+                return render(request, 'adminhome.html')
+            if(userdetail.usertype=='student'):
+              childobj=childlogin.objects.get(login_id_id=login_id)
+              child_id = childobj.child_id # Get logged-in child's ID
+              enrolled_batches = entrolment.objects.filter(child_id=child_id)  # Fetch batches
+              activite=activities.objects.all()
+              return render(request, 'childhome.html', {'batches': enrolled_batches,'activity':activite})
+            if(userdetail.usertype=='teacher'):
+                teacherdata=teacher.objects.get(login_id_id=login_id)
+                request.session['user_id']=teacherdata.id
+                print(teacherdata.id)
+                return render(request, 'teacherhome.html')
+            elif(userdetail.usertype=='parent'):
+                parentdata=parent.objects.get(login_id_id=login_id)
+                request.session['user_id']=parentdata.id
+                print(parentdata.id)
+                activity=activities.objects.all()
+                return render(request, 'parenthome.html',{'activity':activity})
+            
+            else:
+                return render(request, 'login.html',{'form':formuser}) 
+        else:
+                return render(request, 'login.html',{'form':formuser}) 
+    else:
+        form=loginForms()
+        return render(request, 'login.html',{'form':form})
+    
+def logout_view(request):
+    # Clear all session data
+    request.session.flush()
+    
+    # Logout user (if using Django's auth system)
+   
+
+    # Redirect to login page or home page
+    return redirect('index') 
+
+
+my  homeapp/models.py :  
+
+from django.db import models
+from adminapp.models import category
+
+
+# Create your models here.
+class login(models.Model):
+    email = models.EmailField(max_length=50)
+    password = models.CharField(max_length=100)
+    usertype = models.CharField(max_length=50)
+
+class teacher(models.Model):
+    name = models.CharField(max_length=100)
+    photo = models.ImageField(upload_to='teacher_image/')
+    phone_number = models.BigIntegerField()
+    login_id = models.ForeignKey('login', on_delete=models.CASCADE)
+    qualification=models.CharField(max_length=100)
+    certificate=models.FileField(upload_to='certificate/')
+    description=models.CharField(max_length=300)
+    category=models.ForeignKey('adminapp.category',on_delete=models.CASCADE)
+    status=models.CharField(max_length=30,default='pending')
+
+class district(models.Model):
+     name = models.CharField(max_length=100)
+
+     def __str__(self):
+         return self.name
+
+class parent(models.Model):
+    name = models.CharField(max_length=100)
+    phone_number = models.BigIntegerField()
+    occupation = models.CharField(max_length=100)
+    city = models.CharField(max_length=100)
+    login_id = models.ForeignKey('login', on_delete=models.CASCADE)
+    district_id = models.ForeignKey('district', on_delete=models.CASCADE)
+
+
+my parentapp/view.py : parent can add_child (enrolled_children) , join_course for child , join_batch , 
+
+from django.shortcuts import render,redirect
+from django.contrib import messages
+# Create your views here.
+from .models import*
+from .forms import ChildForm
+from adminapp.models import*
+from teacherapp.models import*
+from homeapp.models import*
+
+
+
+
+
+import json
+from django.http import JsonResponse
+from datetime import date
+from django.http import JsonResponse
+from django.utils.timezone import now
+import json
+from datetime import date
+from .models import child, entrolment, adminpayment
+def add_child(request):
+    parent_id = request.session.get('user_id')  # Get parent ID from session
+    children = child.objects.filter(parent_id=parent_id)  # Fetch children of this parent
+    
+    if request.method == "POST":
+        form = ChildForm(request.POST, request.FILES)
+        if form.is_valid():
+            new_child = form.save(commit=False)
+            new_child.parent_id_id = parent_id
+            new_child.save()
+            return redirect('add_child')  # Reload the page to see updated child list
+    else:
+        form = ChildForm()
+    
+    return render(request, 'admission.html', {'form': form, 'children': children})
+
+def parenthome(request): 
+    return render(request,'parenthome.html')
+
+def loadcourses(request):
+    categories = category.objects.all()  # Fetch all categories
+    return render(request, 'courses.html', {'categories': categories})
+from django.shortcuts import render, get_object_or_404
+def teachers_by_category(request, category_id):
+    request.session['selectedcategory']= category_id
+    category_obj = get_object_or_404(category, id=category_id)  # Get category object
+    teachers = teacher.objects.filter(category=category_obj, status="approve")  # Get approved teachers
+
+    teacher_list = []
+    for i in teachers:
+        fee = TeacherFee.objects.filter(teacher=i).first()  # Get teacher's fee
+        teacher_list.append({
+            'teacher': i,  # ✅ Fix: Use single teacher, not queryset
+            'fee': fee.fee if fee else "N/A",
+        })
+
+    return render(request, 'teachers.html', {
+        'teacher_list': teacher_list,
+        'category': category_obj
+    })
+
+
+from math import radians, sin, cos, sqrt, atan2
+
+# Haversine formula to calculate distance
+def calculate_distance(lat1, lon1, lat2, lon2):
+    R = 6371  # Earth radius in KM
+    lat1, lon1, lat2, lon2 = map(radians, [lat1, lon1, lat2, lon2])
+
+    dlat = lat2 - lat1
+    dlon = lon2 - lon1
+    a = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
+    c = 2 * atan2(sqrt(a), sqrt(1 - a))
+    
+    return R * c  # Returns distance in KM
+
+def nearest_teachers(request):
+    lat = float(request.GET.get('lat', 0))
+    lon = float(request.GET.get('lon', 0))
+
+    teachers_with_distance = []
+
+    for loc in TeacherLocation.objects.all():
+        distance = calculate_distance(lat, lon, float(loc.latitude), float(loc.longitude))
+        teachers_with_distance.append({
+            'teacher': loc.teacher,
+            'fee': TeacherFee.objects.filter(teacher=loc.teacher).first().fee if TeacherFee.objects.filter(teacher=loc.teacher).exists() else "N/A",
+            'distance': round(distance, 2)  # Round distance to 2 decimal places
+        })
+
+    # Sort by nearest distance
+    teachers_with_distance.sort(key=lambda x: x['distance'])
+
+    return render(request, 'nearest_teachers.html', {'teacher_list': teachers_with_distance})
+
+
+
+def join_course(request, teacher_id):
+    parent_id = request.session.get('user_id')  # Get parent ID from session
+    teacher_obj = get_object_or_404(teacher, id=teacher_id)  # Fetch teacher
+    batches = batch.objects.filter(teacher=teacher_obj)  # Fetch batches of that teacher
+    children = child.objects.filter(parent_id=parent_id)  # Fetch children of logged-in parent
+
+    return render(request, 'coursejoin.html', {
+        'batches': batches,
+        'teacher': teacher_obj,
+        'children': children  # Pass children data to template
+    })
+
+
+
+
+def batch_schedule(request, batch_id):
+    schedules = batchschedule.objects.filter(batch_id=batch_id).select_related('day')
+    return render(request, 'batch_schedule.html', {'schedules': schedules})
+
+
+
+
+def join_batch(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body)
+            batch_id = data.get("batch_id")
+            children_ids = data.get("children", [])
+
+            if not batch_id or not children_ids:
+                return JsonResponse({"success": False, "message": "Invalid data received."})
+
+            # Get the batch and its teacher
+            selected_batch = batch.objects.get(id=batch_id)
+            teacher_obj = selected_batch.teacher  
+            category_obj = teacher_obj.category  # Get category from the teacher
+
+            enrolled_children = []
+            already_enrolled_children = []
+
+            for child_id in children_ids:
+                child_obj = child.objects.get(id=child_id)
+
+                # Check if the child is already enrolled in a batch under the same category
+                if entrolment.objects.filter(child=child_obj, category=category_obj).exists():
+                    already_enrolled_children.append(child_obj.name)
+                    continue  # Skip enrollment for this child
+
+                # Create enrollment entry
+                enrollment_obj = entrolment.objects.create(
+                    child=child_obj,
+                    category=category_obj,
+                    batch_id=selected_batch,
+                    joiningdate=date.today(),
+                    status="active"
+                )
+                enrolled_children.append(child_obj.name)
+
+                # Save payment entry
+                adminpayment.objects.create(
+                    date=date.today(),
+                    entrolment_id=enrollment_obj.id 
+                )
+
+            if enrolled_children and not already_enrolled_children:
+                return JsonResponse({"success": True, "message": f"Successfully enrolled: {', '.join(enrolled_children)}"})
+
+            elif already_enrolled_children and not enrolled_children:
+                return JsonResponse({"success": False, "message": f"Already enrolled in this category: {', '.join(already_enrolled_children)}"})
+
+            else:
+                return JsonResponse({"success": True, "message": f"Enrolled: {', '.join(enrolled_children)}. But already enrolled: {', '.join(already_enrolled_children)}"})
+
+        except batch.DoesNotExist:
+            return JsonResponse({"success": False, "message": "Batch not found."})
+        except child.DoesNotExist:
+            return JsonResponse({"success": False, "message": "One or more children not found."})
+        except Exception as e:
+            return JsonResponse({"success": False, "message": str(e)})
+
+    return JsonResponse({"success": False, "message": "Invalid request method."})
+
+
+def delete_child(request, child_id):
+    child_obj = get_object_or_404(child, id=child_id)
+    
+    # Check if the child exists in enrolment
+    if entrolment.objects.filter(child=child_obj).exists():
+        messages.error(request, "This child is enrolled and cannot be deleted.")
+        return redirect('add_child')  # Change to your actual redirect page
+    
+    child_obj.delete()
+    messages.success(request, "Child deleted successfully.")
+    return redirect('add_child')  # Redirect to the appropriate page
+
+
+
+
+
+
+def view_children(request):
+    """Displays children of the logged-in parent."""
+    parent_id = request.session.get('user_id')  # Ensure session stores user ID
+    children = child.objects.filter(parent_id=parent_id)
+    return render(request, 'view_children.html', {'children': children})
+
+def get_child_batches(request, child_id):
+    """Fetch enrolled batches for a child."""
+    enrollments = entrolment.objects.filter(child_id=child_id).select_related('batch_id')
+    batches = [{"id": e.batch_id.id, "name": e.batch_id.batchname} for e in enrollments]
+    return JsonResponse(batches, safe=False)
+
+def get_batch_schedule(request, batch_id):
+    """Fetch schedule for a batch."""
+   
+    schedules = batchschedule.objects.filter(batch=batch_id).select_related('day')
+    schedule_list = [{"day": s.day.dayname, "time_from": s.timefrom.strftime("%I:%M %p"), "time_to": s.timeto.strftime("%I:%M %p")} for s in schedules]
+    return JsonResponse(schedule_list, safe=False)
+
+def parent_studentprogress(request):
+    parent_id = request.session.get('user_id')  # Get logged-in parent ID
+    children = child.objects.filter(parent_id=parent_id)  # Fetch children
+
+    return render(request, "parent_studentprogress.html", {"children": children})
+
+
+def get_batches(request, child_id):
+    """Fetch batches where the child is enrolled"""
+    batches = entrolment.objects.filter(child_id=child_id).values("batch_id", "batch_id__batchname")
+    batch_list = [{"id": b["batch_id"], "batchname": b["batch_id__batchname"]} for b in batches]
+
+    return JsonResponse({"batches": batch_list})
+
+
+def get_progress(request, child_id, batch_id):
+    """Fetch progress records for the selected child and batch"""
+    records = progress.objects.filter(child_id=child_id, batch_id=batch_id).order_by("date")
+    
+    progress_list = [
+        {"date": p.date.strftime("%Y-%m-%d"), "details": p.details, "score": p.score} 
+        for p in records
+    ]
+
+    return JsonResponse({"progress": progress_list})
+
+
+# payment
+
+
+
+def payment_view(request):
+    parent_id = request.session.get('user_id')  # Get logged-in parent ID
+
+    if not parent_id:
+        return render(request, 'error.html', {'message': 'Parent not logged in'})  # Handle no session case
+
+    children = child.objects.filter(parent_id=parent_id)  # Get all children of the parent
+    
+    child_batches = []  # Store child details with batch info
+
+    for c in children:
+        enrollments = entrolment.objects.filter(child=c)  # Get enrollments for each child
+        batch_data = []
+        for e in enrollments:
+            batch_data.append({'batch_id': e.batch_id.id, 'batchname': e.batch_id.batchname})
+        child_batches.append({'child': c, 'batches': batch_data})  # Store data
+
+    return render(request, 'payment.html', {'child_batches': child_batches})
+
+
+
+
+from django.http import JsonResponse
+from django.utils.timezone import now
+from django.db.models import Sum
+
+def get_payment_details(request, batch_id, child_id):
+    try:
+        print(f"Fetching details for batch_id: {batch_id}, child_id: {child_id}")  # Debugging print
+
+        # Filter enrollments for the selected batch and child
+        enrollments = entrolment.objects.filter(batch_id=batch_id, child_id=child_id).select_related('batch_id', 'batch_id__teacher', 'category')
+
+        if not enrollments.exists():
+            return JsonResponse({'error': 'No enrollments found for this child and batch'}, status=404)
+
+        batch_info = []
+
+        for enroll in enrollments:
+            teacher = enroll.batch_id.teacher
+            batch_name = enroll.batch_id.batchname
+            joining_date = enroll.joiningdate
+            category_name = enroll.category.category_name  # Fetch category name
+
+            # Get teacher fee
+            teacher_fee_obj = TeacherFee.objects.filter(teacher=teacher).first()
+            if not teacher_fee_obj:
+                continue  
+
+            teacher_fee = float(teacher_fee_obj.fee)  # Convert to float for JSON compatibility
+
+            # Calculate number of months from joining date to current date
+            current_date = now().date()
+            months_enrolled = (current_date.year - joining_date.year) * 12 + (current_date.month - joining_date.month) + 1
+
+            # Calculate total expected amount
+            total_expected = months_enrolled * teacher_fee
+
+            # Get total amount paid
+            total_paid = payment.objects.filter(entrolment=enroll).aggregate(Sum('amount'))['amount__sum'] or 0
+
+            # Calculate due amount
+            due_amount = total_expected - total_paid
+
+            batch_info.append({
+                'child_name': enroll.child.name,
+                'batch_name': batch_name,
+                'teacher_name': teacher.name,
+                'joining_date': joining_date.strftime('%Y-%m-%d'),  # Format date
+                'category_name': category_name,  # Include category name
+                'months_enrolled': months_enrolled,
+                'teacher_fee': teacher_fee,
+                'total_expected': float(total_expected),
+                'total_paid': float(total_paid),
+                'due_amount': float(due_amount)
+            })
+
+        return JsonResponse({'batch_info': batch_info})
+
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
+    
+
+def save_payment(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body)
+            batch_id = data.get("batch_id")
+            child_id = data.get("child_id")
+            amount = int(data.get("amount"))
+
+            # Fetch the enrollment record
+            enrollment = entrolment.objects.get(batch_id=batch_id, child_id=child_id)
+
+            # Create a payment record
+            payment.objects.create(
+                entrolment=enrollment,
+                amount=amount,
+                date=date.today()
+            )
+
+            return JsonResponse({"status": "success", "message": "Payment recorded successfully!"})
+        except entrolment.DoesNotExist:
+            return JsonResponse({"status": "error", "message": "Enrollment record not found!"})
+        except Exception as e:
+            return JsonResponse({"status": "error", "message": str(e)})
+    
+    return JsonResponse({"status": "error", "message": "Invalid request method!"})
+
+
+
+
+
+def child_profiles(request):
+    parent_id = request.session.get('user_id')  # Get parent ID from session
+    if not parent_id:
+        messages.error(request, "Unauthorized access!")
+        return redirect('parent_login')  # Redirect if no parent is logged in
+
+    children = child.objects.filter(parent_id=parent_id)  # Get children of the logged-in parent
+    child_ids_with_login = set(childlogin.objects.values_list('child_id', flat=True))  # Get children with login
+
+    if request.method == 'POST':
+        child_id = request.POST.get('child_id')
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+
+        if child_id and email and password:
+            if login.objects.filter(email=email).exists():
+                messages.error(request, "This email is already registered. Try another email.")
+                return redirect('child_profiles')
+
+            if int(child_id) in child_ids_with_login:
+                messages.warning(request, "This child already has a login account.")
+                return redirect('child_profiles')
+
+            try:
+                # Create login entry
+                login_instance = login.objects.create(
+                    email=email,
+                    password=password,  # Hashing the password
+                    usertype='student'
+                )
+
+                # Create child login entry
+                child_instance = child.objects.get(id=child_id)
+                childlogin.objects.create(
+                    child=child_instance,
+                    login_id=login_instance
+                )
+
+                messages.success(request, "Child profile created successfully!")
+                return redirect('child_profiles')
+
+            except Exception as e:
+                messages.error(request, f"An error occurred: {e}")
+                return redirect('child_profiles')
+
+        else:
+            messages.error(request, "All fields are required.")
+
+    return render(request, 'childprofile.html', {'children': children, 'child_ids_with_login': child_ids_with_login})
+
+
+
+
+def update_parent_profile(request):
+    parent_id = request.session.get('user_id')  # Get logged-in parent ID from session
+    if not parent_id:
+        messages.error(request, "Unauthorized access!")
+        return redirect('parent_login')  # Redirect if no parent is logged in
+
+    try:
+        parent_instance = parent.objects.get(id=parent_id)
+        login_instance = parent_instance.login_id  # Get corresponding login entry
+        districts = district.objects.all()  # Fetch all districts
+
+        if request.method == 'POST':
+            parent_instance.name = request.POST.get('name')
+            parent_instance.phone_number = request.POST.get('phone_number')
+            parent_instance.occupation = request.POST.get('occupation')
+            parent_instance.city = request.POST.get('city')
+
+            district_id = request.POST.get('district')
+            if district_id:
+                parent_instance.district_id_id = district_id  # Assign the district ID
+            else:
+                messages.warning(request, "Please select a district.")
+
+            new_password = request.POST.get('password')
+            if new_password:
+                login_instance.password = new_password
+                login_instance.save()
+
+            parent_instance.save()
+            messages.success(request, "Profile updated successfully!")
+            return redirect('update_parent_profile')
+
+    except parent.DoesNotExist:
+        messages.error(request, "Parent profile not found.")
+        return redirect('parent_login')
+
+    return render(request, 'parentprofileupdate.html', {
+        'parent': parent_instance,
+        'districts': districts  # Pass the list of districts
+    })
+
+
+#   childpart
+
+def get_batch_schedules(request):
+    batch_id = request.GET.get('batch_id')
+    print(batch_id)
+    today = now().date()  # Get today's date
+    print(today)
+    # Fetch today's class link if available
+    today_class = shedule.objects.filter(batch=batch_id, date=today).first()
+    class_link = today_class.links if today_class else None
+
+    # Fetch batch schedule
+    schedules = batchschedule.objects.filter(batch_id=batch_id).select_related('day')
+    
+    schedule_data = [
+        {
+            'day': schedule.day.dayname,  # Assuming 'dayname' is the field in 'days' model
+            'timefrom': schedule.timefrom.strftime("%I:%M %p"),
+            'timeto': schedule.timeto.strftime("%I:%M %p"),
+        }
+        for schedule in schedules
+    ]
+
+    return JsonResponse({
+        'schedule': schedule_data,
+        'class_link': class_link  # Include today's class link
+    })
+from django.db.models import Prefetch
+def teacher_list(request):
+    if 'user_id' not in request.session:
+        return redirect('login')
+    
+    try:
+        # Get parent using login_id from session (not id)
+        parent_obj = parent.objects.get(id=request.session['user_id'])
+        
+        # Optimized query to get children with their active enrollments and batches
+        children = child.objects.filter(parent_id=parent_obj).prefetch_related(
+            Prefetch('entrolment_set',
+                    queryset=entrolment.objects.filter(status='active').select_related('batch_id', 'batch_id__teacher'),
+                    to_attr='active_enrollments')
+        )
+        
+        # Collect unique teachers and prepare data
+        teachers_seen = set()
+        teacher_data = []
+        
+        for child_obj in children:
+            for enrollment in child_obj.active_enrollments:
+                teacher_obj = enrollment.batch_id.teacher
+                
+                if teacher_obj.id not in teachers_seen:
+                    teachers_seen.add(teacher_obj.id)
+                    
+                    # Get existing review if any
+                    review = TeacherReview.objects.filter(
+                        teacher=teacher_obj,
+                        parent=parent_obj
+                    ).first()
+                    
+                    # Get all batches this teacher teaches to parent's children
+                    batches = batch.objects.filter(
+                        teacher=teacher_obj,
+                        entrolment__child__parent_id=parent_obj,
+                        entrolment__status='active'
+                    ).distinct()
+                    
+                    # Get all children this teacher teaches to this parent
+                    taught_children = child.objects.filter(
+                        parent_id=parent_obj,
+                        entrolment__batch_id__teacher=teacher_obj,
+                        entrolment__status='active'
+                    ).distinct()
+                    
+                    teacher_data.append({
+                        'teacher': teacher_obj,
+                        'batches': batches,
+                        'review': review,
+                        'children': taught_children
+                    })
+        
+        context = {
+            'teachers': teacher_data,
+            'parent': parent_obj
+        }
+        return render(request, 'reviewandfeedback.html', context)
+        
+    except parent.DoesNotExist:
+        messages.error(request, "Parent not found")
+        return redirect('parenthome')
+
+def submit_review(request, teacher_id):
+    if 'user_id' not in request.session:
+        return redirect('login')
+    
+    if request.method == 'POST':
+        try:
+            parent_obj = parent.objects.get(id=request.session['user_id'])
+            teacher_obj = teacher.objects.get(id=teacher_id)
+            child_obj = child.objects.get(
+                id=request.POST.get('child_id'), 
+                parent_id=parent_obj
+            )
+            
+            # Verify the child is actually taught by this teacher
+            if not entrolment.objects.filter(
+                child=child_obj,
+                batch_id__teacher=teacher_obj,
+                status='active'
+            ).exists():
+                messages.error(request, "This teacher doesn't teach the selected child")
+                return redirect('teacher_list')
+            
+            rating = int(request.POST.get('rating'))
+            review_text = request.POST.get('review', '').strip()
+            
+            # Update or create review
+            TeacherReview.objects.update_or_create(
+                teacher=teacher_obj,
+                parent=parent_obj,
+                child=child_obj,
+                defaults={
+                    'rating': rating,
+                    'review': review_text if review_text else None
+                }
+            )
+            
+            messages.success(request, "Thank you for your review!")
+            return redirect('teacher_list')
+            
+        except (parent.DoesNotExist, teacher.DoesNotExist, child.DoesNotExist):
+            messages.error(request, "Invalid data submitted")
+            return redirect('teacher_list')
+        except ValueError:
+            messages.error(request, "Invalid rating value")
+            return redirect('teacher_list')
+    
+    return redirect('teacher_list')
+
+
+my parentapp/models.py :
+
+from django.db import models
+from homeapp.models import*
+from adminapp.models import*
+from datetime import date
+from teacherapp.models import*
+# Create your models here.
+
+
+class child(models.Model):
+    GENDER_CHOICES = [
+        ('Male', 'Male'),
+        ('Female', 'Female'),
+        ('Other', 'Other'),
+    ]
+
+    name = models.CharField(max_length=100)
+    dob = models.DateField()
+    photo = models.ImageField(upload_to='child_image/')  #use these images for face recogination in attendence system based on each batch 
+    gender = models.CharField(max_length=10, choices=GENDER_CHOICES)  # Gender as a choice field
+    hobbies = models.TextField(blank=True, null=True)  # Hobbies as a text field (optional)
+    parent_id = models.ForeignKey('homeapp.parent', on_delete=models.CASCADE)  # Relationship with parent
+
+    def __str__(self):
+        return self.name
+
+class  entrolment(models.Model):
+    child=models.ForeignKey('child',on_delete=models.CASCADE)
+    category=models.ForeignKey('adminapp.category',on_delete=models.CASCADE)
+    joiningdate=models.DateField(default=date.today)
+    status=models.CharField(max_length=100,default="active")
+    batch_id=models.ForeignKey('teacherapp.batch',on_delete=models.CASCADE)
+
+class adminpayment(models.Model):
+    date=models.DateField(default=date.today)
+    entrolment=models.ForeignKey('entrolment',on_delete=models.CASCADE)
+
+class payment(models.Model):
+    date=models.DateField(default=date.today)
+    amount=models.IntegerField()
+    entrolment=models.ForeignKey('entrolment',on_delete=models.CASCADE)
+    
+class childlogin(models.Model):
+     child=models.ForeignKey('child',on_delete=models.CASCADE)
+     login_id = models.ForeignKey('homeapp.login', on_delete=models.CASCADE)
+from django.utils import timezone
+
+class TeacherReview(models.Model):
+    RATING_CHOICES = [
+        (1, '1 Star'),
+        (2, '2 Stars'),
+        (3, '3 Stars'),
+        (4, '4 Stars'),
+        (5, '5 Stars'),
+    ]
+    
+    teacher = models.ForeignKey('homeapp.teacher', on_delete=models.CASCADE)
+    parent = models.ForeignKey('homeapp.parent', on_delete=models.CASCADE)
+    child = models.ForeignKey('parentapp.child', on_delete=models.CASCADE)
+    rating = models.PositiveSmallIntegerField(choices=RATING_CHOICES)
+    review = models.TextField(blank=True, null=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    
+    class Meta:
+        unique_together = ('teacher', 'parent', 'child')  # One review per parent per teacher per child
+    
+    def __str__(self):
+        return f"{self.rating} stars by {self.parent.name} for {self.teacher.name}"
+
+
+
+my teacherapp/views.py : teacherhome , delete_batch , set_schedule , delete_schedule , update_teacher_profile
+
+from django.shortcuts import render,redirect, get_object_or_404
+from .models import *
+from django.contrib import messages
+from homeapp.models import*
+from django import template
+from parentapp .models import*
+register = template.Library()
+
+@register.filter(name='get_item')
+def get_item(dictionary, key):
+    """ Returns the value from a dictionary using a key. """
+    return dictionary.get(key)
+
+
+def teacherhome(request):
+    return render(request,'teacherhome.html')
+
+def add_batch(request):
+    if 'user_id' not in request.session:
+        messages.error(request, "User not logged in.")
+        return redirect('login')  # Redirect to login if session is missing
+
+    teacher_id = request.session['user_id']
+    teachers = teacher.objects.get(id=teacher_id)
+
+    if request.method == 'POST':
+        batch_name = request.POST.get('batchname')
+        batchs = batch.objects.create(batchname=batch_name, teacher_id=teacher_id)
+        messages.success(request, f"Batchs '{batch_name}' added successfully!")
+        return redirect('add_batch')
+
+    batches = batch.objects.filter(teacher_id=teacher_id)  # Show only the teacher's batches
+    return render(request, 'addbatch.html', {'batches': batches})
+    
+def delete_batch(request, batch_id):
+    batch_obj = get_object_or_404(batch, id=batch_id)
+
+    if request.method == 'POST':
+        # Delete all schedules linked to this batch first
+        batchschedule.objects.filter(batch=batch_obj).delete()
+        # Now delete the batch itself
+        batch_obj.delete()
+        messages.success(request, "Batch deleted successfully!")
+        return redirect('add_batch')  # Redirect to batch list page
+
+    return render(request, 'confirm_delete.html', {'batch': batch_obj})
+
+
+def set_schedule(request, batch_id):
+    batch_obj = get_object_or_404(batch, id=batch_id)
+    days_list = days.objects.all()
+    existing_schedules = batchschedule.objects.filter(batch=batch_obj)
+
+    # Convert schedules to a dictionary for quick lookup
+    schedule_dict = {schedule.day.id: schedule for schedule in existing_schedules}
+
+    # Create a list of schedule data
+    schedule_data = []
+    for day in days_list:
+        schedule = schedule_dict.get(day.id)
+        schedule_data.append({
+            'day': day,
+            'id': schedule.id if schedule else None,  # Include schedule ID if it exists
+            'timefrom': schedule.timefrom if schedule else '',
+            'timeto': schedule.timeto if schedule else '',
+        })
+
+    if request.method == 'POST':
+        selected_day_id = request.POST.get('day_id')
+        time_from = request.POST.get('timefrom')
+        time_to = request.POST.get('timeto')
+
+        if selected_day_id and time_from and time_to:
+            day_obj = get_object_or_404(days, id=selected_day_id)
+            schedule, created = batchschedule.objects.update_or_create(
+                batch=batch_obj,
+                day=day_obj,
+                defaults={'timefrom': time_from, 'timeto': time_to}
+            )
+
+        messages.success(request, f"Schedule updated for batch '{batch_obj.batchname}'!")
+        return redirect('set_schedule', batch_id=batch_id)
+
+    return render(request, 'setschedule.html', {'batch': batch_obj, 'schedule_data': schedule_data})
+
+
+def delete_schedule(request, schedule_id):
+    schedule = get_object_or_404(batchschedule, id=schedule_id)
+    batch_id = schedule.batch.id  # Get batch ID before deleting
+    schedule.delete()
+    messages.success(request, "Schedule deleted successfully!")
+    return redirect('set_schedule', batch_id=batch_id) 
+
+
+from .forms import TeacherProfileForm, TeacherFeeForm, TeacherLocationForm
+def update_teacher_profile(request):
+    teacher_id = request.session['user_id']
+    teacher_instance = teacher.objects.get(id=teacher_id)
+
+    fee_instance, _ = TeacherFee.objects.get_or_create(teacher=teacher_instance)
+    location_instance, _ = TeacherLocation.objects.get_or_create(teacher=teacher_instance)
+
+    if request.method == "POST":
+        profile_form = TeacherProfileForm(request.POST, request.FILES, instance=teacher_instance)
+        fee_form = TeacherFeeForm(request.POST, instance=fee_instance)
+
+        # Update Latitude and Longitude
+        latitude = request.POST.get('latitude')
+        longitude = request.POST.get('longitude')
+
+        location_instance.latitude = latitude
+        location_instance.longitude = longitude
+
+        if profile_form.is_valid() and fee_form.is_valid():
+            profile_form.save()
+            fee_form.save()
+            location_instance.save()  # Save updated location
+            return redirect('update_teacher_profile')
+
+    else:
+        profile_form = TeacherProfileForm(instance=teacher_instance)
+        fee_form = TeacherFeeForm(instance=fee_instance)
+
+    return render(request, 'teacherprofile.html', {
+        'profile_form': profile_form,
+        'fee_form': fee_form,
+        'location_form': location_instance
+    })
+
+
+
+from django.http import JsonResponse
+
+
+def teacher_batches(request):
+    teacher_id = request.session.get('user_id')  # Get logged-in teacher ID
+    batches = batch.objects.filter(teacher_id=teacher_id)  # Fetch teacher's batches
+
+    # Get selected batch ID from request
+    batch_id = request.GET.get('batch_id', None)
+    selected_batch = batch.objects.filter(id=batch_id).first() if batch_id else batches.first()
+
+    # Fetch students enrolled in the selected batch
+    students = entrolment.objects.filter(batch_id=selected_batch).select_related('child') if selected_batch else []
+
+    # If AJAX request, return student data as JSON
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        student_data = [
+            {
+                "photo": enrolment.child.photo.url if enrolment.child.photo else "",
+                "name": enrolment.child.name,
+                "gender": enrolment.child.gender,
+                "dob": enrolment.child.dob.strftime("%Y-%m-%d"),
+                "hobbies": enrolment.child.hobbies or "N/A",
+                "joiningdate": enrolment.joiningdate.strftime("%Y-%m-%d"),
+                "status": enrolment.status,
+            }
+            for enrolment in students
+        ]
+        return JsonResponse({"students": student_data})
+
+    return render(request, 'studentdetails.html', {'batches': batches, 'students': students, 'selected_batch': selected_batch})
+
+from django.shortcuts import render, get_object_or_404
+from django.http import JsonResponse
+
+import json
+
+def student_progress(request):
+    child_id = request.GET.get('child_id')
+    batch_id = request.GET.get('batch_id')
+    batch_id = int(batch_id) 
+    Child = get_object_or_404(child, id=child_id)
+    Batch = get_object_or_404(batch, id=batch_id)
+    progress_records = progress.objects.filter(child=child_id, batch=batch_id).order_by('-date')
+
+    return render(request, "student_progress.html", {
+        "child": Child,
+        "batch": Batch,
+        "progress_records": progress_records
+    })
+
+def add_progress(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+        Child = get_object_or_404(child, id=data["child_id"])
+        Batch = get_object_or_404(batch, id=data["batch_id"])
+
+        progress.objects.create(
+            child=Child,
+            batch=Batch,
+            details=data["details"],
+            score=data["score"]
+        )
+
+        return JsonResponse({"success": True})
+    return JsonResponse({"success": False}, status=400)
+
+
+
+from django.shortcuts import render, get_object_or_404
+from datetime import date
+
+
+def teacher_payment(request, child_id, batch_id):
+    teacher_id = request.session.get('user_id')
+
+    # Get enrollment details
+    enrolment = get_object_or_404(entrolment, child_id=child_id, batch_id=batch_id)
+
+    # Get teacher's fee
+    teacher_fee = get_object_or_404(TeacherFee, teacher_id=teacher_id)
+
+    # Calculate expected fee based on months since enrollment
+    today = date.today()
+    months_enrolled = (today.year - enrolment.joiningdate.year) * 12 + today.month - enrolment.joiningdate.month+1
+    expected_fee = months_enrolled * teacher_fee.fee  # Assuming fee is monthly
+
+    # Retrieve payments (Fixing the Query)
+    payments = payment.objects.filter(entrolment=enrolment)  # Correct way to filter payments
+
+    # Calculate total paid
+    total_paid = sum(payment.amount for payment in payments)
+
+    # Calculate due amount
+    due_amount = max(expected_fee - total_paid, 0)
+
+    context = {
+        'enrolment': enrolment,
+        'teacher_fee': teacher_fee.fee,
+        'expected_fee': expected_fee,
+        'total_paid': total_paid,
+        'due_amount': due_amount,
+        'payments': payments
+    }
+
+    return render(request, 'teacherpayment.html', context)
+
+
+from django.utils.timezone import now
+def classlink(request):
+    teacher_id = request.session.get('user_id')  
+    batches = batch.objects.filter(teacher_id=teacher_id)  
+
+    today = now().date()  # Get today's date
+
+    for b in batches:
+        # Fetch batch schedules
+        b.schedules = batchschedule.objects.filter(batch=b).select_related('day')
+
+        # Fetch all class links from today onwards (Updated foreign key reference)
+        b.class_links = shedule.objects.filter(batch=b, date__gte=today).order_by('date')
+
+    return render(request, 'classlinks.html', {'batches': batches})
+
+def delete_class_link(request, link_id):
+    if request.method == "POST":
+        class_link = get_object_or_404(shedule, id=link_id)
+        class_link.delete()
+        return JsonResponse({"message": "Class link deleted successfully!"})
+    return JsonResponse({"error": "Invalid request"}, status=400)
+import json
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+
+
+@csrf_exempt
+def save_meeting_link(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+        batch_id = data.get("batch_id")  # Use batch ID instead of batchschedule ID
+        meeting_link = data.get("meeting_link")
+        meeting_date = data.get("date")
+
+        try:
+            batch_instance = batch.objects.get(id=batch_id)
+        except batch.DoesNotExist:
+            return JsonResponse({"error": "Batch not found"}, status=400)
+
+        # Check if a meeting link already exists for this batch on the same date
+        existing_schedule = shedule.objects.filter(batch=batch_instance, date=meeting_date).first()
+
+        if existing_schedule:
+            return JsonResponse({"message": "Link exists", "id": existing_schedule.id})
+
+        # Save new meeting link
+        new_schedule = shedule.objects.create(
+            batch=batch_instance,  # ✅ Use batch instance
+            links=meeting_link,
+            date=meeting_date
+        )
+
+        return JsonResponse({"message": "Meeting link saved successfully", "schedule_id": new_schedule.id})
+
+    return JsonResponse({"error": "Invalid request"}, status=400)
+def update_meeting_link(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body)
+            schedule_id = data.get("schedule_id")
+            new_link = data.get("meeting_link")
+
+            if not schedule_id or not new_link:
+                return JsonResponse({"message": "Missing schedule_id or meeting_link"}, status=400)
+
+            # ✅ Debugging: Check if schedule exists
+            existing_entry = get_object_or_404(shedule, id=schedule_id)
+
+            print(f"🔍 Before Update: ID={existing_entry.id}, Link={existing_entry.links}")  # 🔍 Debug
+
+            # ✅ Update and save
+            existing_entry.links = new_link
+            existing_entry.save()
+
+            # 🔍 Debugging: Check if update is successful
+            updated_entry = shedule.objects.get(id=schedule_id)
+            print(f"✅ After Update: ID={updated_entry.id}, Link={updated_entry.links}")  # 🔍 Debug
+
+            return JsonResponse({"message": "Meeting link updated successfully!"}, status=200)
+
+        except json.JSONDecodeError:
+            return JsonResponse({"message": "Invalid JSON format. Please check the request body."}, status=400)
+
+        except shedule.DoesNotExist:
+            return JsonResponse({"message": "Schedule not found!"}, status=404)
+
+        except Exception as e:
+            return JsonResponse({"message": f"An unexpected error occurred: {str(e)}"}, status=500)
+
+    return JsonResponse({"message": "Invalid request method"}, status=405)
+def batch_schedule(request, batch_id):
+    batch_obj = get_object_or_404(batch, id=batch_id)  # Get batch details
+    schedule = batchschedule.objects.filter(batch=batch_obj)  # Fetch batch schedule
+    return render(request, 'batch_schedule.html', {'batch': batch_obj, 'schedule': schedule})
+
+def startclass(request):
+    teacher_id = request.session.get('user_id')
+    if not teacher_id:
+        return render(request, 'error.html', {'message': 'Teacher not logged in'})
+    
+    batches = batch.objects.filter(teacher_id=teacher_id)
+    return render(request, 'startclass.html', {'batches': batches})
+
+def get_class_links(request):
+    batch_id = request.GET.get('batch_id')
+    if not batch_id:
+        return JsonResponse({'error': 'Batch ID required'}, status=400)
+    
+    try:
+        today = date.today()
+        day_name = today.strftime('%A')  # e.g. "Monday"
+        
+        # Get today's schedule
+        schedule = batchschedule.objects.filter(
+            batch_id=batch_id,
+            day__dayname=day_name
+        ).first()
+        
+        # Get today's links
+        links = shedule.objects.filter(
+            batch_id=batch_id,
+            date=today
+        )
+        
+        response_data = {
+            'status': 'success',
+            'batch_id': batch_id,
+            'date': today.strftime('%Y-%m-%d'),
+            'day_name': day_name,
+            'schedule': {
+                'time_from': schedule.timefrom.strftime('%H:%M') if schedule else None,
+                'time_to': schedule.timeto.strftime('%H:%M') if schedule else None
+            } if schedule else None,
+            'links': [
+                {
+                    'url': link.links,
+                    'title': f"Class Link - {today.strftime('%b %d')}"
+                } for link in links
+            ]
+        }
+        
+        return JsonResponse(response_data)
+    
+    except Exception as e:
+        return JsonResponse({
+            'status': 'error',
+            'error': str(e)
+        }, status=500)
+
+
+my teacherapp/models.py : 
+
+from django.db import models
+from homeapp.models import*
+from parentapp.models import*
+
+# Create your models here.
+class days(models.Model):
+    dayname=models.CharField(max_length=100)
+class batch(models.Model):
+    teacher = models.ForeignKey('homeapp.teacher',on_delete=models.CASCADE)
+    batchname = models.CharField(max_length=100)
+class batchschedule(models.Model):
+    batch=models.ForeignKey('batch',on_delete=models.CASCADE)
+    day=models.ForeignKey('days',on_delete=models.CASCADE)
+    timefrom=models.TimeField()
+    timeto=models.TimeField() 
+class TeacherFee(models.Model):
+    teacher = models.ForeignKey('homeapp.teacher', on_delete=models.CASCADE)
+    fee = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)  # Default to 0
+
+    def __str__(self):
+        return f"{self.teacher.name} - {self.fee}"
+
+class TeacherLocation(models.Model):
+    teacher = models.ForeignKey('homeapp.teacher', on_delete=models.CASCADE)
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, default=0.0)  # Default latitude
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, default=0.0)  # Default longitude
+
+    def __str__(self):
+        return f"{self.teacher.name} (Lat: {self.latitude}, Lon: {self.longitude})"
+
+from datetime import date
+class progress(models.Model):
+    batch=models.ForeignKey('batch',on_delete=models.CASCADE)
+    child=models.ForeignKey('parentapp.child',on_delete=models.CASCADE)
+    date=models.DateField(default=date.today)
+    details=models.CharField(max_length=500)
+    score=models.IntegerField(default=0)
+
+
+class shedule(models.Model):
+    batch=models.ForeignKey('batch',on_delete=models.CASCADE)
+    links=models.CharField(max_length=200)
+    date=models.DateField()
+
+The system uses the child photos already uploaded in the parent app for face recognition.
+
+Teachers can:
+
+Start attendance for a specific batch
+
+See real-time face detection with names
+
+Finalize attendance which marks all undetected students as absent
+
+Download an Excel report
+
+Students can:
+
+See a preview of the attendance system
+
+Get feedback when their face is detected
+
+See their name when recognized
+
+The system only recognizes faces of students enrolled in that batch.
+
+The attendance data is saved with timestamp and exported to Excel.
+
+The video feed is streamed efficiently using StreamingHttpResponse.
+
+To use this system:
+
+Teachers click "Start Attendance" when class begins
+
+Students look at the camera to get marked present
+
+Teacher clicks "Finalize Attendance" when done
+
+System generates report with all students' status
+
+Teacher can download the Excel report
+
+The implementation maintains your existing UI and working  while adding the new functionality in a seamless way. 
+add take attendence button and Finalize Attendance button ,export Excel report , attendence video preview , total students , present , absent in my teacher side : startclass.html 
+my startclass.html 
+
+{% extends 'teacherhome.html' %}
+{% load static %}
+
+{% block stylecontent %}
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-light: #e6f0ff;
+        --secondary: #3f37c9;
+        --dark: #212529;
+        --light: #f8f9fa;
+        --success: #4cc9f0;
+        --warning: #f8961e;
+        --danger: #f72585;
+    }
+    
+    .batch-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    .batch-header {
+        color: var(--dark);
+        margin-bottom: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--primary-light);
+    }
+    
+    .batch-header i {
+        color: var(--primary);
+        margin-right: 0.75rem;
+    }
+    
+    .batch-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .batch-btn {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(67, 97, 238, 0.3);
+    }
+    
+    .batch-btn i {
+        margin-right: 0.5rem;
+        font-size: 1.1rem;
+    }
+    
+    .batch-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.4);
+        background-color: var(--secondary);
+    }
+    
+    .batch-btn.active {
+        background-color: var(--dark);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    
+    .class-links-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        padding: 2rem;
+        border: 1px solid rgba(0,0,0,0.05);
+        display: none;
+        animation: fadeIn 0.3s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .class-links-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+    }
+    
+    .class-links-header i {
+        color: var(--primary);
+        margin-right: 0.75rem;
+        font-size: 1.5rem;
+    }
+    
+    .link-item {
+        background: var(--primary-light);
+        border-radius: 10px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .link-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 3px 15px rgba(67, 97, 238, 0.15);
+    }
+    
+    .link-time {
+        font-weight: 600;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+    }
+    
+    .link-time i {
+        color: var(--primary);
+        margin-right: 0.5rem;
+    }
+    
+    .link-url {
+        display: inline-flex;
+        align-items: center;
+        background: white;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 1px solid rgba(67, 97, 238, 0.2);
+        color: var(--primary);
+        text-decoration: none;
+        word-break: break-all;
+        transition: all 0.2s ease;
+        font-size: 0.95rem;
+    }
+    
+    .link-url:hover {
+        background: rgba(67, 97, 238, 0.05);
+        border-color: var(--primary);
+        text-decoration: none;
+    }
+    
+    .link-url i {
+        margin-right: 0.5rem;
+    }
+    
+    .no-links {
+        padding: 2rem;
+        text-align: center;
+        background: #fff8e1;
+        border-radius: 10px;
+        color: #856404;
+        font-weight: 500;
+    }
+    
+    .no-links i {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #f8961e;
+    }
+    
+    .loading-spinner {
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 3px solid rgba(67, 97, 238, 0.1);
+        border-radius: 50%;
+        border-top-color: var(--primary);
+        animation: spin 1s linear infinite;
+        margin-right: 0.75rem;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    .alert-danger {
+        background: #fde8e8;
+        color: #cc0000;
+        border-left: 4px solid #f72585;
+    }
+
+    /* Student Table Styles */
+    .students-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2rem;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .students-table th {
+        background-color: var(--primary);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+    }
+    
+    .students-table td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .students-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .students-table tr:hover {
+        background-color: var(--primary-light);
+    }
+    
+    .student-photo {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-light);
+    }
+    
+    .no-students {
+        padding: 2rem;
+        text-align: center;
+        background: #fff8e1;
+        border-radius: 10px;
+        color: #856404;
+        font-weight: 500;
+        margin-top: 2rem;
+    }
+    
+    .no-students i {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #f8961e;
+    }
+    
+    .students-header {
+        display: flex;
+        align-items: center;
+        margin: 2rem 0 1rem 0;
+        color: var(--dark);
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--primary-light);
+    }
+    
+    .students-header i {
+        color: var(--primary);
+        margin-right: 0.75rem;
+        font-size: 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+        .batch-container {
+            padding: 1.5rem;
+        }
+        
+        .batch-buttons {
+            flex-direction: column;
+        }
+        
+        .batch-btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .students-table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="batch-container">
+    <h2 class="batch-header">
+        <i class="bi bi-collection"></i>My Teaching Batches
+    </h2>
+
+    <!-- Batch Buttons -->
+    <div class="batch-buttons">
+        {% for b in batches %}
+            <button class="btn batch-btn" 
+                    data-batch-id="{{ b.id }}"
+                    data-batch-name="{{ b.batchname }}">
+                <i class="bi bi-people-fill"></i>
+                {{ b.batchname }}
+            </button>
+        {% empty %}
+            <div class="alert alert-warning w-100">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                No batches assigned to you
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Class Links Container -->
+    <div id="classLinksContainer" class="class-links-container">
+        <h4 class="class-links-header">
+            <i class="bi bi-link-45deg"></i>
+            <span id="currentBatchName">Select a Batch</span>
+        </h4>
+        <div id="classLinksList" class="mt-3"></div>
+        
+        <!-- Students Table Container -->
+        <div class="students-header">
+            <i class="bi bi-people-fill"></i>
+            <span>Enrolled Students</span>
+        </div>
+        <div id="studentsList"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Event delegation for batch buttons
+    document.querySelector('.batch-buttons').addEventListener('click', function(e) {
+        const btn = e.target.closest('.batch-btn');
+        if (!btn) return;
+        
+        const batchId = btn.dataset.batchId;
+        const batchName = btn.dataset.batchName;
+        
+        if (!batchId) {
+            console.error('Batch ID not found on button');
+            return;
+        }
+        
+        // Highlight active button
+        document.querySelectorAll('.batch-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        loadClassLinks(batchId, batchName);
+    });
+});
+
+function loadClassLinks(batchId, batchName) {
+    const container = document.getElementById('classLinksContainer');
+    const list = document.getElementById('classLinksList');
+    const studentsList = document.getElementById('studentsList');
+    const header = document.getElementById('currentBatchName');
+    
+    container.style.display = 'block';
+    header.textContent = `${batchName} - Today's Classes`;
+    list.innerHTML = `
+        <div style="display: flex; justify-content: center; align-items: center; padding: 2rem;">
+            <span class="loading-spinner"></span>
+            <span>Loading class information...</span>
+        </div>`;
+    
+    studentsList.innerHTML = `
+        <div style="display: flex; justify-content: center; align-items: center; padding: 2rem;">
+            <span class="loading-spinner"></span>
+            <span>Loading student data...</span>
+        </div>`;
+    
+    // AJAX Request
+    fetch(`/get_class_links/?batch_id=${batchId}`)
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.json();
+        })
+        .then(data => {
+            if (data.error) throw new Error(data.error);
+            if (data.status === 'error') throw new Error(data.message);
+            
+            renderClassLinks(data, batchName);
+            renderStudentsTable(data.students, batchName);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            list.innerHTML = `
+            <div class="alert alert-danger p-3">
+                <i class="bi bi-exclamation-octagon me-2"></i>
+                Failed to load data: ${error.message}
+            </div>`;
+            studentsList.innerHTML = '';
+        });
+}
+
+function renderClassLinks(data, batchName) {
+    const list = document.getElementById('classLinksList');
+    
+    if (!data.links || data.links.length === 0) {
+        list.innerHTML = `
+        <div class="no-links">
+            <i class="bi bi-calendar-x"></i>
+            <h5>No classes scheduled for today</h5>
+            <p>There are no links available for ${data.day_name}.</p>
+        </div>`;
+    } else {
+        let html = '';
+        data.links.forEach(link => {
+            html += `
+            <div class="link-item">
+                <div class="link-time">
+                    <i class="bi bi-clock"></i>
+                    ${data.schedule?.time_from || '--:--'} to ${data.schedule?.time_to || '--:--'}
+                </div>
+                <a href="${link.url}" class="link-url" target="_blank">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    ${link.title || 'Join Class'}
+                </a>
+            </div>`;
+        });
+        list.innerHTML = html;
+    }
+}
+
+function renderStudentsTable(students, batchName) {
+    const studentsList = document.getElementById('studentsList');
+    
+    if (!students || students.length === 0) {
+        studentsList.innerHTML = `
+        <div class="no-students">
+            <i class="bi bi-person-x"></i>
+            <h5>No students enrolled in this batch</h5>
+            <p>There are currently no active students in ${batchName}.</p>
+        </div>`;
+    } else {
+        let studentsHtml = `
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Hobbies</th>
+                </tr>
+            </thead>
+            <tbody>`;
+        
+        students.forEach(student => {
+            studentsHtml += `
+            <tr>
+                <td>
+                    ${student.photo ? 
+                        `<img src="${student.photo}" class="student-photo" alt="${student.name}">` : 
+                        `<div class="student-photo" style="background: #eee; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-person" style="color: #666;"></i>
+                        </div>`
+                    }
+                </td>
+                <td>${student.id}</td>
+                <td>${student.name}</td>
+                <td>${student.gender}</td>
+                <td>${student.hobbies || '--'}</td>
+            </tr>`;
+        });
+        
+        studentsHtml += `</tbody></table>`;
+        studentsList.innerHTML = studentsHtml;
+    }
+}
+</script>
+{% endblock %}
+
+
+
+
+ and in student side create attendence preview video and confirmation in my startclass.html in parentapp without changing the existing ui and working  : 
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Dashboard - Vacasy Vibe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #1a3c34;
+            --secondary-color: #f4c430;
+            --accent-color: #d9534f;
+            --light-color: #F5DEB3;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+        
+        body {
+            background: url("{% static 'mainstyle/img/whitebg.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: var(--text-color);
+            padding-top: 60px;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: var(--primary-color);
+            height: 60px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+        
+        .navbar-brand {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logout-btn {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 6px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #c12e2a;
+            color: var(--white);
+            text-decoration: none;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--primary-color);
+            height: calc(100vh - 60px);
+            position: fixed;
+            top: 60px;
+            left: 0;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 1020;
+        }
+        
+        .sidebar h4 {
+            color: var(--light-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .batch-btn {
+            width: 100%;
+            background: var(--light-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 25px;
+            text-align: left;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .batch-btn:hover {
+            background: var(--secondary-color);
+            transform: translateX(5px);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .welcome-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .schedule-table th {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .schedule-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Activities Carousel */
+        .activities-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 350px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            z-index: 1010;
+            transition: all 0.3s ease;
+        }
+        
+        .activities-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activities-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+        
+        .carousel-item h5 {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .carousel-item p {
+            margin-bottom: 5px;
+        }
+        
+        .carousel-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .carousel-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -250px;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .activities-container {
+                position: static;
+                width: 100%;
+                margin-top: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .welcome-card, .schedule-table {
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md">
+        <div class="container-fluid">
+            <span class="navbar-brand">Child Dashboard</span>
+            <button class="navbar-toggler d-md-none" type="button" onclick="toggleSidebar()">
+                <i class="bi bi-list" style="color: white; font-size: 1.5rem;"></i>
+            </button>
+            <a href="{% url 'logout' %}" class="logout-btn">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h4><i class="bi bi-book me-2"></i>Enrolled Batches</h4>
+        {% for batch in batches %}
+            <button class="batch-btn" onclick="loadSchedule('{{ batch.batch_id.id }}')">
+                <i class="bi bi-collection-play me-2"></i> {{ batch.batch_id.batchname }}
+            </button>
+        {% empty %}
+            <p class="text-white">No batches enrolled.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <h2><i class="bi bi-emoji-smile me-2"></i>Welcome to Vacasy Vibe!</h2>
+            <p class="text-muted">Select a batch from the sidebar to view your class schedule and access your learning materials.</p>
+        </div>
+
+        <!-- Schedule Section -->
+        <h2><i class="bi bi-calendar3 me-2"></i>Class Schedule</h2>
+        <div id="schedule-container">
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>Please select a batch to view its schedule.
+            </div>
+        </div>
+    </div>
+
+    <!-- Activities Carousel (Our Class section preserved exactly as is) -->
+    <div id="activityCarousel" class="carousel slide activities-container" data-bs-ride="carousel">
+        <h2><i class="bi bi-megaphone me-2"></i>Latest Activities</h2>
+        <div class="carousel-inner">
+            {% for activity in activity %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <h5>{{ activity.title }}</h5>
+                    <p><b>Description:</b> {{ activity.description }}</p>
+                    <p><b>Posted On:</b> {{ activity.posted_on|date:"F d, Y h:i A" }}</p>
+                    <p><b>Contact No:</b> {{ activity.contact_no }}</p>
+                    <p><b>Email:</b> <a href="mailto:{{ activity.email }}">{{ activity.email }}</a></p>
+                </div>
+            {% empty %}
+                <div class="carousel-item active">
+                    <h5>No Activities</h5>
+                    <p>No updates available at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#activityCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#activityCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <script>
+        function getCSRFToken() {
+            return document.cookie.split('; ').find(row => row.startsWith('csrftoken'))?.split('=')[1];
+        }
+        
+        function loadSchedule(batchId) {
+            console.log("Fetching schedule for batch:", batchId);
+            $.ajax({
+                url: "{% url 'get_batch_schedule' %}",
+                type: "GET",
+                data: { batch_id: batchId },
+                success: function(response) {
+                    let scheduleHTML = `<h3><i class="bi bi-calendar-check me-2"></i>Today's Class</h3>`;
+                    
+                    if (response.class_link) {
+                        scheduleHTML += `
+                            <div class="alert alert-success mb-4">
+                                <i class="bi bi-link-45deg me-2"></i> 
+                                <strong>Join Class:</strong> 
+                                <a href="${response.class_link}" target="_blank" class="alert-link">
+                                    Click here to join
+                                </a>
+                            </div>
+                        `;
+                    } else {
+                        scheduleHTML += `
+                            <div class="alert alert-warning mb-4">
+                                <i class="bi bi-calendar-x me-2"></i> No class scheduled for today.
+                            </div>
+                        `;
+                    }
+                    
+                    scheduleHTML += `
+                        <h3><i class="bi bi-clock-history me-2"></i>Weekly Schedule</h3>
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    if (response.schedule.length > 0) {
+                        response.schedule.forEach(item => {
+                            scheduleHTML += `
+                                <tr>
+                                    <td>${item.day}</td>
+                                    <td>${item.timefrom}</td>
+                                    <td>${item.timeto}</td>
+                                </tr>
+                            `;
+                        });
+                    } else {
+                        scheduleHTML += `
+                            <tr>
+                                <td colspan="3" class="text-muted py-3">
+                                    <i class="bi bi-info-circle me-2"></i> No schedule available
+                                </td>
+                            </tr>
+                        `;
+                    }
+                    
+                    scheduleHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    $("#schedule-container").html(scheduleHTML);
+                },
+                error: function() {
+                    $("#schedule-container").html(`
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i> Failed to load schedule. Please try again.
+                        </div>
+                    `);
+                }
+            });
+        }
+        
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("active");
+        }
+    </script>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+create it in simple and accurate way in face detection , no need of additional apps and models , give the requirements 

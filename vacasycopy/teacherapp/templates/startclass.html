@@ -1,0 +1,690 @@
+{% extends 'teacherhome.html' %}
+{% load static %}
+
+{% block stylecontent %}
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-light: #e6f0ff;
+        --secondary: #3f37c9;
+        --dark: #212529;
+        --light: #f8f9fa;
+        --success: #4cc9f0;
+        --warning: #f8961e;
+        --danger: #f72585;
+    }
+    
+    .batch-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    .batch-header {
+        color: var(--dark);
+        margin-bottom: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--primary-light);
+    }
+    
+    .batch-header i {
+        color: var(--primary);
+        margin-right: 0.75rem;
+    }
+    
+    .batch-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .batch-btn {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(67, 97, 238, 0.3);
+    }
+    
+    .batch-btn i {
+        margin-right: 0.5rem;
+        font-size: 1.1rem;
+    }
+    
+    .batch-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.4);
+        background-color: var(--secondary);
+    }
+    
+    .batch-btn.active {
+        background-color: var(--dark);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    
+    .class-links-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        padding: 2rem;
+        border: 1px solid rgba(0,0,0,0.05);
+        display: none;
+        animation: fadeIn 0.3s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .class-links-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+    }
+    
+    .class-links-header i {
+        color: var(--primary);
+        margin-right: 0.75rem;
+        font-size: 1.5rem;
+    }
+    
+    .link-item {
+        background: var(--primary-light);
+        border-radius: 10px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .link-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 3px 15px rgba(67, 97, 238, 0.15);
+    }
+    
+    .link-time {
+        font-weight: 600;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+    }
+    
+    .link-time i {
+        color: var(--primary);
+        margin-right: 0.5rem;
+    }
+    
+    .link-url {
+        display: inline-flex;
+        align-items: center;
+        background: white;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 1px solid rgba(67, 97, 238, 0.2);
+        color: var(--primary);
+        text-decoration: none;
+        word-break: break-all;
+        transition: all 0.2s ease;
+        font-size: 0.95rem;
+    }
+    
+    .link-url:hover {
+        background: rgba(67, 97, 238, 0.05);
+        border-color: var(--primary);
+        text-decoration: none;
+    }
+    
+    .link-url i {
+        margin-right: 0.5rem;
+    }
+    
+    .no-links {
+        padding: 2rem;
+        text-align: center;
+        background: #fff8e1;
+        border-radius: 10px;
+        color: #856404;
+        font-weight: 500;
+    }
+    
+    .no-links i {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #f8961e;
+    }
+    
+    .loading-spinner {
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 3px solid rgba(67, 97, 238, 0.1);
+        border-radius: 50%;
+        border-top-color: var(--primary);
+        animation: spin 1s linear infinite;
+        margin-right: 0.75rem;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    .alert-danger {
+        background: #fde8e8;
+        color: #cc0000;
+        border-left: 4px solid #f72585;
+    }
+
+    /* Student Table Styles */
+    .students-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2rem;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .students-table th {
+        background-color: var(--primary);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+    }
+    
+    .students-table td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .students-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .students-table tr:hover {
+        background-color: var(--primary-light);
+    }
+    
+    .student-photo {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-light);
+    }
+    
+    .no-students {
+        padding: 2rem;
+        text-align: center;
+        background: #fff8e1;
+        border-radius: 10px;
+        color: #856404;
+        font-weight: 500;
+        margin-top: 2rem;
+    }
+    
+    .no-students i {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #f8961e;
+    }
+    
+    .students-header {
+        display: flex;
+        align-items: center;
+        margin: 2rem 0 1rem 0;
+        color: var(--dark);
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--primary-light);
+    }
+    
+    .students-header i {
+        color: var(--primary);
+        margin-right: 0.75rem;
+        font-size: 1.5rem;
+    }
+
+    /* Attendance System Styles */
+    .attendance-section {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    
+    .attendance-controls {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .video-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        border: 3px solid var(--primary);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .video-placeholder {
+        width: 100%;
+        height: 450px;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        font-size: 1.2rem;
+    }
+    
+    /* Detection Frame Style */
+    .detection-frame {
+        border: 3px solid #28a745 !important;
+        box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+    }
+    
+    @media (max-width: 768px) {
+        .batch-container {
+            padding: 1.5rem;
+        }
+        
+        .batch-buttons {
+            flex-direction: column;
+        }
+        
+        .batch-btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .students-table {
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .attendance-controls {
+            flex-direction: column;
+        }
+        
+        .attendance-controls .btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="batch-container">
+    <h2 class="batch-header">
+        <i class="bi bi-collection"></i>My Teaching Batches
+    </h2>
+
+    <!-- Batch Buttons -->
+    <div class="batch-buttons">
+        {% for b in batches %}
+            <button class="btn batch-btn" 
+                    data-batch-id="{{ b.id }}"
+                    data-batch-name="{{ b.batchname }}">
+                <i class="bi bi-people-fill"></i>
+                {{ b.batchname }}
+            </button>
+        {% empty %}
+            <div class="alert alert-warning w-100">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                No batches assigned to you
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Class Links Container -->
+    <div id="classLinksContainer" class="class-links-container">
+        <h4 class="class-links-header">
+            <i class="bi bi-link-45deg"></i>
+            <span id="currentBatchName">Select a Batch</span>
+        </h4>
+        <div id="classLinksList" class="mt-3"></div>
+        
+        <!-- Students Table Container -->
+        <div class="students-header">
+            <i class="bi bi-people-fill"></i>
+            <span>Enrolled Students</span>
+        </div>
+        <div id="studentsList"></div>
+
+        <!-- Attendance System -->
+        <div class="attendance-section">
+            <h4 class="class-links-header">
+                <i class="bi bi-camera-video"></i>
+                Attendance System
+            </h4>
+            
+            <div class="attendance-controls">
+                <button id="startAttendanceBtn" class="btn btn-success">
+                    <i class="bi bi-camera"></i> Start Attendance
+                </button>
+                <button id="stopAttendanceBtn" class="btn btn-danger" disabled>
+                    <i class="bi bi-stop-circle"></i> Stop Camera
+                </button>
+                <button id="finalizeAttendanceBtn" class="btn btn-primary" style="display: none;">
+                    <i class="bi bi-check-circle"></i> Finalize Attendance
+                </button>
+            </div>
+            
+            <div class="video-container mt-4" style="display: none;">
+                <div class="video-placeholder">
+                    <div class="text-center">
+                        <i class="bi bi-camera-video-off" style="font-size: 2rem;"></i>
+                        <p class="mt-2">Live video feed will appear here</p>
+                    </div>
+                </div>
+                <img id="videoFeed" src="" class="img-fluid" alt="Live Video Feed" style="display: none;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let currentBatchId = null;
+    let attendanceInterval = null;
+    let isAttendanceRunning = false;
+    
+    // Event delegation for batch buttons
+    document.querySelector('.batch-buttons').addEventListener('click', function(e) {
+        const btn = e.target.closest('.batch-btn');
+        if (!btn) return;
+        
+        const batchId = btn.dataset.batchId;
+        const batchName = btn.dataset.batchName;
+        
+        if (!batchId) {
+            console.error('Batch ID not found on button');
+            return;
+        }
+        
+        // Highlight active button
+        document.querySelectorAll('.batch-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        currentBatchId = batchId; // Store the current batch ID
+        loadClassLinks(batchId, batchName);
+    });
+
+    // Start Attendance button
+    document.getElementById('startAttendanceBtn').addEventListener('click', function() {
+        if (!currentBatchId) {
+            alert('Please select a batch first');
+            return;
+        }
+        
+        const btn = this;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Starting...';
+        btn.disabled = true;
+        
+        fetch('/start_attendance/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: `batch_id=${currentBatchId}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                isAttendanceRunning = true;
+                document.getElementById('stopAttendanceBtn').disabled = false;
+                document.querySelector('.video-container').style.display = 'block';
+                document.getElementById('videoFeed').style.display = 'block';
+                document.querySelector('.video-placeholder').style.display = 'none';
+                document.getElementById('videoFeed').src = '/video_feed/?' + new Date().getTime();
+                
+                // Clear any existing interval
+                if (attendanceInterval) {
+                    clearInterval(attendanceInterval);
+                }
+            } else {
+                alert(data.message || 'Failed to start attendance');
+            }
+            btn.innerHTML = '<i class="bi bi-camera"></i> Start Attendance';
+            btn.disabled = false;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while starting attendance');
+            btn.innerHTML = '<i class="bi bi-camera"></i> Start Attendance';
+            btn.disabled = false;
+        });
+    });
+    
+    // Stop Camera button
+    document.getElementById('stopAttendanceBtn').addEventListener('click', function() {
+        const btn = this;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Stopping...';
+        
+        // Hide video feed immediately
+        document.getElementById('videoFeed').style.display = 'none';
+        document.querySelector('.video-placeholder').style.display = 'flex';
+        document.querySelector('.video-placeholder').innerHTML = `
+            <div class="text-center">
+                <i class="bi bi-check-circle" style="font-size: 2rem; color: #28a745;"></i>
+                <p class="mt-2">Attendance recording stopped</p>
+                <p>Click "Finalize Attendance" to generate report</p>
+            </div>`;
+        
+        // Show finalize button
+        document.getElementById('finalizeAttendanceBtn').style.display = 'inline-block';
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-stop-circle"></i> Camera Stopped';
+        
+        // Clear the polling interval
+        if (attendanceInterval) {
+            clearInterval(attendanceInterval);
+        }
+        
+        // Stop the camera feed
+        fetch('/stop_camera/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            }
+        });
+    });
+    
+    // Finalize Attendance button
+    document.getElementById('finalizeAttendanceBtn').addEventListener('click', function() {
+        const btn = this;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Generating Report...';
+        btn.disabled = true;
+        
+        fetch('/stop_attendance/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: `batch_id=${currentBatchId}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                // Redirect to report page
+                window.location.href = `/attendance_report/?batch_id=${currentBatchId}&report_url=${encodeURIComponent(data.report_url)}`;
+            } else {
+                alert(data.message || 'Failed to generate attendance report');
+                btn.innerHTML = '<i class="bi bi-check-circle"></i> Finalize Attendance';
+                btn.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while generating report');
+            btn.innerHTML = '<i class="bi bi-check-circle"></i> Finalize Attendance';
+            btn.disabled = false;
+        });
+    });
+
+    function loadClassLinks(batchId, batchName) {
+        const container = document.getElementById('classLinksContainer');
+        const list = document.getElementById('classLinksList');
+        const studentsList = document.getElementById('studentsList');
+        const header = document.getElementById('currentBatchName');
+        
+        container.style.display = 'block';
+        header.textContent = `${batchName} - Today's Classes`;
+        list.innerHTML = `
+            <div style="display: flex; justify-content: center; align-items: center; padding: 2rem;">
+                <span class="loading-spinner"></span>
+                <span>Loading class information...</span>
+            </div>`;
+        
+        studentsList.innerHTML = `
+            <div style="display: flex; justify-content: center; align-items: center; padding: 2rem;">
+                <span class="loading-spinner"></span>
+                <span>Loading student data...</span>
+            </div>`;
+        
+        // Reset attendance controls
+        document.getElementById('startAttendanceBtn').disabled = false;
+        document.getElementById('startAttendanceBtn').innerHTML = '<i class="bi bi-camera"></i> Start Attendance';
+        document.getElementById('stopAttendanceBtn').disabled = true;
+        document.getElementById('stopAttendanceBtn').innerHTML = '<i class="bi bi-stop-circle"></i> Stop Camera';
+        document.getElementById('finalizeAttendanceBtn').style.display = 'none';
+        document.getElementById('finalizeAttendanceBtn').innerHTML = '<i class="bi bi-check-circle"></i> Finalize Attendance';
+        document.querySelector('.video-container').style.display = 'none';
+        document.querySelector('.video-placeholder').style.display = 'flex';
+        document.querySelector('.video-placeholder').innerHTML = `
+            <div class="text-center">
+                <i class="bi bi-camera-video-off" style="font-size: 2rem;"></i>
+                <p class="mt-2">Live video feed will appear here</p>
+            </div>`;
+        
+        // Clear any existing interval
+        if (attendanceInterval) {
+            clearInterval(attendanceInterval);
+        }
+        
+        // AJAX Request
+        fetch(`/get_class_links/?batch_id=${batchId}`)
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
+            .then(data => {
+                if (data.error) throw new Error(data.error);
+                if (data.status === 'error') throw new Error(data.message);
+                
+                renderClassLinks(data, batchName);
+                renderStudentsTable(data.students, batchName);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                list.innerHTML = `
+                <div class="alert alert-danger p-3">
+                    <i class="bi bi-exclamation-octagon me-2"></i>
+                    Failed to load data: ${error.message}
+                </div>`;
+                studentsList.innerHTML = '';
+            });
+    }
+
+    function renderClassLinks(data, batchName) {
+        const list = document.getElementById('classLinksList');
+        
+        if (!data.links || data.links.length === 0) {
+            list.innerHTML = `
+            <div class="no-links">
+                <i class="bi bi-calendar-x"></i>
+                <h5>No classes scheduled for today</h5>
+                <p>There are no links available for ${data.day_name}.</p>
+            </div>`;
+        } else {
+            let html = '';
+            data.links.forEach(link => {
+                html += `
+                <div class="link-item">
+                    <div class="link-time">
+                        <i class="bi bi-clock"></i>
+                        ${data.schedule?.time_from || '--:--'} to ${data.schedule?.time_to || '--:--'}
+                    </div>
+                    <a href="${link.url}" class="link-url" target="_blank">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        ${link.title || 'Join Class'}
+                    </a>
+                </div>`;
+            });
+            list.innerHTML = html;
+        }
+    }
+
+    function renderStudentsTable(students, batchName) {
+        const studentsList = document.getElementById('studentsList');
+        
+        if (!students || students.length === 0) {
+            studentsList.innerHTML = `
+            <div class="no-students">
+                <i class="bi bi-person-x"></i>
+                <h5>No students enrolled in this batch</h5>
+                <p>There are currently no active students in ${batchName}.</p>
+            </div>`;
+        } else {
+            let studentsHtml = `
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Hobbies</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+            
+            students.forEach(student => {
+                studentsHtml += `
+                <tr>
+                    <td>
+                        ${student.photo ? 
+                            `<img src="${student.photo}" class="student-photo" alt="${student.name}">` : 
+                            `<div class="student-photo" style="background: #eee; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-person" style="color: #666;"></i>
+                            </div>`
+                        }
+                    </td>
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.gender}</td>
+                    <td>${student.hobbies || '--'}</td>
+                </tr>`;
+            });
+            
+            studentsHtml += `</tbody></table>`;
+            studentsList.innerHTML = studentsHtml;
+        }
+    }
+});
+</script>
+{% endblock %}

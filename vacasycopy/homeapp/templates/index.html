@@ -1,0 +1,301 @@
+{% extends 'indexnav.html' %}
+{% load static %}
+{% block content %}
+        <!-- Carousel Start -->
+        <div class="container-fluid p-0 mb-5">
+            <div class="owl-carousel header-carousel position-relative">
+                <div class="owl-carousel-item position-relative">
+                    <img class="img-fluid" src="{% static 'mainstyle/img/carousel-1.jpg' %}" alt="">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .2);">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                                <div class="col-10 col-lg-8">
+                                    <h1 class="display-2 text-white animated slideInDown mb-4">Your Ultimate Hub for Smarter Learning!</h1>
+                                    <p class="fs-5 fw-medium text-white mb-4 pb-2">. . . . . . I N N O V A T E   &nbsp E D U C A T E &nbsp   E L E V A T E  . . . . . . .  </p>
+                                    <a href="{% url 'logins'%}" class="btn btn-primary rounded-pill py-sm-3 px-sm-5 me-3 animated slideInLeft">Learn More</a>
+                                    <a href="#classes-section" class="btn btn-dark rounded-pill py-sm-3 px-sm-5 animated slideInRight">Our Classes</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="owl-carousel-item position-relative">
+                    <img class="img-fluid" src="{% static 'img/carousel-2.jpg' %}" alt="">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .2);">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                                <div class="col-10 col-lg-8">
+                                    <h1 class="display-2 text-white animated slideInDown mb-4">Make A Brighter Future For Your Child</h1>
+                                    <p class="fs-5 fw-medium text-white mb-4 pb-2">Vero elitr justo clita lorem. Ipsum dolor at sed stet sit diam no. Kasd rebum ipsum et diam justo clita et kasd rebum sea elitr.</p>
+                        
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Carousel End -->
+
+        <!-- Why Parents Choose Us Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                    <h1 class="mb-3">Why Parents Choose Vacasy Vibe</h1>
+                    <p>Parents trust Vacasy Vibe as the go-to platform for their children’s growth, offering a seamless way to explore enriching classes, connect with dedicated teachers, and secure a brighter future—all in one convenient, reliable hub designed with their needs in mind.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Why Parents Choose Us End -->
+
+        <!-- Appointment Start -->
+<div class="container-xxl py-3">
+    <div class="container">
+        <div class="bg-light rounded">
+            <div class="row g-0">
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="h-100 d-flex flex-column justify-content-center p-5">
+                        <h1 class="mb-4">Levelup Your Child's Future With US</h1>
+                        <form action="{% url 'parentreg' %}">
+                            <div class="row g-3">
+                                <div class="col-sm-10">
+                                    <p class="mb-4">Unlock your child’s potential with top-tier classes and expert teachers.<br>Register now to secure their spot in a brighter future!</p>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3" type="submit">Register now</button>
+                                </div>
+                            
+                               
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="position-absolute w-100 h-100 rounded" src="{% static 'mainstyle/img/appointment.jpg'  %}" style="object-fit: cover;" alt="Child learning">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Appointment End -->
+
+        <!-- Classes Start -->
+ <!-- Classes Start -->
+<!-- Classes Start -->
+<div class="container-xxl py-5">
+    <div class="container" id="classes-section">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Our Teachers</h1>
+            <p>Meet our expert teachers and explore their classes</p>
+        </div>
+        <div class="row g-4">
+            {% for item in teacher_list %}
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="classes-item h-100 d-flex flex-column">
+                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{{ item.teacher.photo.url }}" alt="{{ item.teacher.name }}" style="width: 150px; height: 150px; object-fit: cover;">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5 flex-grow-1 d-flex flex-column">
+                        <div class="text-center mb-3">
+                            <h3 class="mb-1">{{ item.teacher.category.category_name }}</h3>
+                            <p class="text-muted small">{{ item.teacher.description }}</p>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <img class="rounded-circle flex-shrink-0" src="{{ item.teacher.photo.url }}" alt="{{ item.teacher.name }}" style="width: 45px; height: 45px;">
+                            <div class="ms-3">
+                                <h5 class="text-primary mb-0">{{ item.teacher.name }}</h5>
+                                <small class="text-muted">{{ item.teacher.qualification }}</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Rating and Reviews -->
+                        <div class="mb-3">
+                            <div class="rating-display mb-2 text-center">
+                                {% with rating=item.average_rating|default:0 %}
+                                    {% for i in "12345" %}
+                                    <i class="bi bi-star{% if i|add:"0" <= rating %}fill text-warning{% else %}-fill text-muted{% endif %}"></i>
+                                    {% endfor %}
+                                    <small class="text-muted ms-2">({{ item.review_count }} reviews)</small>
+                                {% endwith %}
+                            </div>
+                            
+                            {% if item.recent_review %}
+                            <div class="review-excerpt bg-white p-2 rounded mb-3">
+                                <p class="small mb-1">"{{ item.recent_review.review|truncatechars:80 }}"</p>
+                                <small class="text-muted">- {{ item.recent_review.parent.name }}</small>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="text-center">
+                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#reviewModal{{ item.teacher.id }}">
+                                    <i class="bi bi-chat-square-text me-1"></i> View Reviews
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto text-center">
+                            <a href="{% url 'logins' %}" class="btn btn-primary px-4">Join Course</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review Modal (unchanged) -->
+                <div class="modal fade" id="reviewModal{{ item.teacher.id }}" tabindex="-1" aria-hidden="true">
+                    <!-- Modal content remains the same -->
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-person-x text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-2">No teachers available at the moment</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Rating Stars */
+    .rating-display {
+        font-size: 1rem;
+        line-height: 1;
+    }
+    .rating-display i {
+        margin-right: 2px;
+    }
+    .bi-star-fill.text-warning {
+        color: #ffc107 !important;
+    }
+    .bi-star-fill.text-muted {
+        color: #e0e0e0 !important;
+    }
+
+    /* Review Excerpt */
+    .review-excerpt {
+        border-left: 3px solid #0d6efd;
+        font-style: italic;
+        background-color: rgba(13, 110, 253, 0.05);
+    }
+
+    /* Classes Item */
+    .classes-item {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.1);
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .classes-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Review List Scroll */
+    .review-list::-webkit-scrollbar {
+        width: 5px;
+    }
+    .review-list::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    .review-list::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 5px;
+    }
+    
+    /* Consistent card height */
+    .classes-item .bg-light.rounded {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    
+    /* Button alignment */
+    .classes-item .btn {
+        width: auto;
+        margin: 0 auto;
+    }
+</style>
+
+        <!-- Call To Action Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="bg-light rounded">
+            <div class="row g-0">
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="row h-100">
+                        <div class="col-md-6 position-relative">
+                            <img class="position-absolute w-200 h-100 rounded" src="{% static 'mainstyle\img\call-to-action.jpg' %}" style="object-fit: cover;" >
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                    <div class="h-100 d-flex flex-column justify-content-center p-5">
+                        <center>
+                        <h1 class="mb-4">Become A Teacher</h1>
+                        <p class="mb-4">
+                            Inspire young minds and shape the future.<br>
+                            Join a community passionate about education.<br>
+                            Share your expertise with eager learners.<br>
+                            Make a lasting impact with Vacasy Vibe.
+                        </p></center>
+                        <a class="btn btn-primary py-3 px-5" href="{% url 'teacherreg' %}">Get Started Now<i class="fa fa-arrow-right ms-2"></i></a>
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Call To Action End -->
+
+        <!-- Testimonial Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                    <h1 class="mb-3">Our Clients Say!</h1>
+                    <p>Parents love how Vacasy Vibe transforms learning into an exciting journey for their kids.</p>
+                    <p>Teachers and families praise our platform for its ease and impact on child development.</p>
+                </div>
+                <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="testimonial-item bg-light rounded p-5">
+                        <p class="fs-5">Nice platform for learning.</p>
+                        <div class="d-flex align-items-center bg-white me-n5" style="border-radius: 50px 0 0 50px;">
+                            <img class="img-fluid flex-shrink-0 rounded-circle" src="{% static 'mainstyle/img/testimonial-1.jpg' %}" style="width: 90px; height: 90px;">
+                            <div class="ps-3">
+                                <h3 class="mb-1">Celin</h3>
+                                <span>Dermatologist</span>
+                            </div>
+                            <i class="fa fa-quote-right fa-3x text-primary ms-auto d-none d-sm-flex"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-item bg-light rounded p-5">
+                        <p class="fs-5">Easy for children to learn and interact</p>
+                        <div class="d-flex align-items-center bg-white me-n5" style="border-radius: 50px 0 0 50px;">
+                            <img class="img-fluid flex-shrink-0 rounded-circle" src="{% static 'mainstyle\img\testimonial-2.jpg' %}" style="width: 90px; height: 90px;">
+                            <div class="ps-3">
+                                <h3 class="mb-1">George</h3>
+                                <span>Business Analyst</span>
+                            </div>
+                            <i class="fa fa-quote-right fa-3x text-primary ms-auto d-none d-sm-flex"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-item bg-light rounded p-5">
+                        <p class="fs-5">It's a Good platform to learn and grow</p>
+                        <div class="d-flex align-items-center bg-white me-n5" style="border-radius: 50px 0 0 50px;">
+                            <img class="img-fluid flex-shrink-0 rounded-circle" src="{% static 'mainstyle/img/testimonial-3.jpg' %}" style="width: 90px; height: 90px;">
+                            <div class="ps-3">
+                                <h3 class="mb-1">Ramesh</h3>
+                                <span>Business</span>
+                            </div>
+                            <i class="fa fa-quote-right fa-3x text-primary ms-auto d-none d-sm-flex"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Testimonial End -->
+{% endblock %}

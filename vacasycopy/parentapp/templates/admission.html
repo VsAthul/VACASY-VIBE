@@ -1,0 +1,242 @@
+{% extends 'parentnav.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Messages Section -->
+    {% if messages %}
+    <div id="message-container" class="position-fixed top-0 end-0 m-3" style="z-index: 1050;">
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show d-flex align-items-center shadow-lg p-3 rounded" role="alert">
+                {% if message.tags == 'error' %}
+                    <i class="bi bi-exclamation-circle-fill text-danger me-2"></i>
+                {% else %}
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                {% endif %}
+                <span>{{ message }}</span>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content Section -->
+    <div class="card academic-card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0"><i class="bi bi-people-fill me-2"></i>Child Management</h3>
+        </div>
+        <div class="card-body">
+            <!-- Child Cards Section -->
+            {% if children %}
+            <section class="mb-5">
+                <h4 class="section-title mb-4"><i class="bi bi-person-vcard me-2"></i>Your Registered Children</h4>
+                <div class="row justify-content-center">
+                    {% for child in children %}
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <div class="card child-profile-card h-100">
+                            <div class="card-img-top-container">
+                                <img src="{{ child.photo.url }}" class="card-img-top rounded-circle" alt="{{ child.name }}">
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-title">{{ child.name }}</h5>
+                                <p class="text-muted small mb-2">
+                                    <i class="bi bi-gender-{{ child.gender|lower }} me-1"></i> 
+                                    {{ child.get_gender_display }} | 
+                                    Age: {{ child.dob|timesince|slice:":15" }}
+                                </p>
+                                
+                                {% if not child.enrolment_set.exists %}  
+                                    <form action="{% url 'delete_child' child.id %}" method="POST" onsubmit="return confirm('Are you sure you want to delete {{ child.name }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            <i class="bi bi-trash me-1"></i>Remove
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Add Child Form Section -->
+            <section>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card form-card">
+                            <div class="card-header bg-secondary text-white">
+                                <h4 class="mb-0"><i class="bi bi-person-plus me-2"></i>Register New Child</h4>
+                            </div>
+                            <div class="card-body">
+                                <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                                    {% csrf_token %}
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="id_name" class="form-label">Child's Name</label>
+                                            {{ form.name }}
+                                            <div class="invalid-feedback">
+                                                Please provide a valid name.
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="id_dob" class="form-label">Date of Birth</label>
+                                            {{ form.dob }}
+                                            <div class="invalid-feedback">
+                                                Please provide a valid date of birth.
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="id_gender" class="form-label">Gender</label>
+                                            {{ form.gender }}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="id_photo" class="form-label">Photo</label>
+                                            {{ form.photo }}
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="id_hobbies" class="form-label">Hobbies/Interests</label>
+                                            {{ form.hobbies }}
+                                            <div class="form-text">Separate multiple hobbies with commas</div>
+                                        </div>
+                                        <div class="col-12 text-center mt-4">
+                                            <button type="submit" class="btn btn-primary btn-lg px-4">
+                                                <i class="bi bi-save me-2"></i>Register Child
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Academic Project Styling */
+    .academic-card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-header {
+        border-radius: 10px 10px 0 0 !important;
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .section-title {
+        color: #2c3e50;
+        border-bottom: 2px solid #f8f9fa;
+        padding-bottom: 0.5rem;
+        position: relative;
+    }
+    
+    .section-title:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 50px;
+        height: 2px;
+        background: #3498db;
+    }
+    
+    /* Child Profile Card */
+    .child-profile-card {
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .child-profile-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-img-top-container {
+        width: 120px;
+        height: 120px;
+        margin: 1rem auto 0;
+        border: 3px solid #f8f9fa;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .child-profile-card .card-img-top {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    /* Form Card */
+    .form-card {
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+    }
+    
+    /* Form Elements */
+    input, select, textarea {
+        border: 1px solid #ced4da;
+        border-radius: 6px !important;
+        padding: 0.5rem 0.75rem !important;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .card-img-top-container {
+            width: 100px;
+            height: 100px;
+        }
+    }
+</style>
+
+<script>
+    // Form validation
+    (function() {
+        'use strict'
+        
+        // Fetch all forms we want to apply custom Bootstrap validation styles to
+        var forms = document.querySelectorAll('.needs-validation')
+        
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms)
+            .forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+    
+    // Auto-dismiss messages after 5 seconds
+    setTimeout(function() {
+        let messages = document.getElementById('message-container');
+        if (messages) {
+            messages.style.transition = "opacity 0.5s ease";
+            messages.style.opacity = "0";
+            setTimeout(() => messages.remove(), 500);
+        }
+    }, 5000);
+</script>
+{% endblock %}

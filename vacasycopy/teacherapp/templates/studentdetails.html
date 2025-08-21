@@ -1,0 +1,340 @@
+{% extends 'teacherhome.html' %}
+{% block content %}
+
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-light: #e6f0ff;
+        --secondary: #3f37c9;
+        --dark: #212529;
+        --light: #f8f9fa;
+        --success: #4cc9f0;
+        --warning: #f8961e;
+        --danger: #f72585;
+    }
+
+    .batch-button {
+        border-radius: 30px;
+        padding: 10px 20px;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        margin: 8px;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: white;
+        box-shadow: 0 2px 8px rgba(67, 97, 238, 0.1);
+    }
+
+    .batch-button:hover {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+    }
+
+    .batch-button.active {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white !important;
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    }
+
+    .table-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .table thead th {
+        background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+        color: white;
+        border: none;
+        font-weight: 600;
+        padding: 15px;
+    }
+
+    .table-hover tbody tr {
+        transition: all 0.3s ease;
+    }
+
+    .table-hover tbody tr:hover {
+        background: var(--primary-light) !important;
+        transform: translateX(4px);
+    }
+
+    .badge {
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .center-text {
+        text-align: center;
+        color: #6c757d;
+        font-style: italic;
+        padding: 30px;
+    }
+
+    .action-btn {
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .view-btn {
+        background-color: var(--success);
+        color: white;
+    }
+
+    .payment-btn {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .issue-btn {
+        background-color: var(--warning);
+        color: white;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .profile-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-light);
+    }
+
+    .section-header {
+        color: var(--dark);
+        margin-bottom: 25px;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .section-header:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        border-radius: 3px;
+    }
+
+    #studentSearch {
+        border-radius: 30px;
+        padding: 10px 20px;
+        border: 1px solid var(--primary);
+        box-shadow: 0 2px 8px rgba(67, 97, 238, 0.1);
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 30px auto;
+        display: block;
+    }
+
+    @media (max-width: 768px) {
+        .table-container {
+            padding: 15px;
+        }
+
+        .table thead th {
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .batch-button {
+            padding: 8px 16px;
+            margin: 5px;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+    <h4 class="section-header text-center">Your Batches</h4>
+
+    {% if batches %}
+        <div class="d-flex flex-wrap justify-content-center mb-5">
+            {% for batch in batches %}
+                <button class="batch-button" data-batch-id="{{ batch.id }}">
+                    {{ batch.batchname }}
+                </button>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="center-text">No batches available. <a href="{% url 'add_batch' %}" class="text-primary">Add a batch</a></p>
+    {% endif %}
+</div>
+
+<hr class="my-4" style="border-top: 1px dashed rgba(0,0,0,0.1);">
+
+<div class="container mt-5 mb-5">
+    <h4 class="section-header text-center">Enrolled Students</h4>
+
+    <!-- 🔍 Search Input -->
+    <input type="text" id="studentSearch" placeholder="Search students by name...">
+
+    <div class="table-container">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th class="text-center">Photo</th>
+                        <th class="text-center">Name</th>
+                        <th class="text-center">Gender</th>
+                        <th class="text-center">DOB</th>
+                        <th class="text-center">Hobbies</th>
+                        <th class="text-center">Joining Date</th>
+                        <th class="text-center">Progress</th>
+                        <th class="text-center">Payment</th>
+                        <th class="text-center">Certificate</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    {% for enrolment in students %}
+                    <tr>
+                        <td class="text-center"><img src="{{ enrolment.child.photo.url }}" class="profile-img"></td>
+                        <td class="text-center">{{ enrolment.child.name }}</td>
+                        <td class="text-center">{{ enrolment.child.gender }}</td>
+                        <td class="text-center">{{ enrolment.child.dob }}</td>
+                        <td class="text-center">{{ enrolment.child.hobbies|default:"N/A" }}</td>
+                        <td class="text-center">{{ enrolment.joiningdate }}</td>
+                        <td class="text-center">
+                            <button class="action-btn view-btn" data-child-id="{{ enrolment.child_id }}" data-batch-id="{{ enrolment.batch_id_id }}">View</button>
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'teacher_payment' enrolment.child_id enrolment.batch_id_id %}" class="action-btn payment-btn">Payment</a>
+                        </td>
+                        <td class="text-center">
+                            {% if enrolment.certificate_issued %}
+                                <button class="action-btn" style="background-color: #28a745; color: white;" disabled>Issued</button>
+                            {% else %}
+                                <button class="action-btn issue-btn" data-enrolment-id="{{ enrolment.id }}">Issue Certificate</button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if not students %}
+    <p class="center-text" id="noStudentsMessage">No students enrolled in this batch.</p>
+{% endif %}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // View progress button handler
+        document.querySelectorAll(".view-btn").forEach(button => {
+            button.addEventListener("click", function () {
+                var childId = this.getAttribute("data-child-id");
+                var batchId = this.getAttribute("data-batch-id");
+                window.location.href = "/student-progress/?child_id=" + childId + "&batch_id=" + batchId;
+            });
+        });
+
+        // Batch filter click handler
+        document.querySelectorAll(".batch-button").forEach(button => {
+            button.addEventListener("click", function () {
+                var batchId = this.getAttribute("data-batch-id");
+                document.querySelectorAll(".batch-button").forEach(btn => btn.classList.remove("active"));
+                this.classList.add("active");
+
+                fetch(window.location.pathname + "?batch_id=" + batchId, {
+                    headers: { "X-Requested-With": "XMLHttpRequest" }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    var studentTableBody = document.getElementById("studentTableBody");
+                    var noStudentsMessage = document.getElementById("noStudentsMessage");
+                    studentTableBody.innerHTML = "";
+
+                    if (data.students.length === 0) {
+                        if (noStudentsMessage) noStudentsMessage.style.display = "block";
+                        studentTableBody.innerHTML = `<tr><td colspan='9' class='text-center text-muted'>No students enrolled.</td></tr>`;
+                    } else {
+                        if (noStudentsMessage) noStudentsMessage.style.display = "none";
+                        data.students.forEach(student => {
+                            var row = `<tr>
+                                <td class="text-center"><img src="${student.photo}" class="profile-img"></td>
+                                <td class="text-center">${student.name}</td>
+                                <td class="text-center">${student.gender}</td>
+                                <td class="text-center">${student.dob}</td>
+                                <td class="text-center">${student.hobbies}</td>
+                                <td class="text-center">${student.joiningdate}</td>
+                                <td class="text-center"><button class="action-btn view-btn">View</button></td>
+                                <td class="text-center"><a href="#" class="action-btn payment-btn">Payment</a></td>
+                                <td class="text-center"><button class="action-btn issue-btn">Issue Certificate</button></td>
+                            </tr>`;
+                            studentTableBody.innerHTML += row;
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error("Error fetching students:", error);
+                });
+            });
+        });
+
+        // Issue certificate button handler
+        document.querySelectorAll(".issue-btn").forEach(button => {
+            button.addEventListener("click", function () {
+                const enrolmentId = this.getAttribute("data-enrolment-id");
+                const buttonRef = this;
+
+                fetch("{% url 'issue_certificate' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: "enrolment_id=" + enrolmentId
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        buttonRef.innerText = "Issued";
+                        buttonRef.style.backgroundColor = "#28a745";
+                        buttonRef.disabled = true;
+                    } else {
+                        alert("Failed to issue certificate.");
+                    }
+                })
+                .catch(error => console.error("Issue certificate error:", error));
+            });
+        });
+
+        // 🔍 Real-time student search
+        const searchInput = document.getElementById("studentSearch");
+        const tableBody = document.getElementById("studentTableBody");
+
+        searchInput.addEventListener("keyup", function () {
+            const query = this.value.toLowerCase();
+            const rows = tableBody.getElementsByTagName("tr");
+
+            Array.from(rows).forEach(row => {
+                const nameCell = row.cells[1];
+                if (nameCell) {
+                    const name = nameCell.textContent.toLowerCase();
+                    row.style.display = name.includes(query) ? "" : "none";
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

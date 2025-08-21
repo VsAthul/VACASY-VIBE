@@ -1,0 +1,153 @@
+{% extends 'teacherhome.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-calendar-plus me-2"></i>Schedule for {{ batch.batchname }}
+            </h4>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="w-25">Day</th>
+                            <th class="w-25">Start Time</th>
+                            <th class="w-25">End Time</th>
+                            <th class="w-25">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for schedule in schedule_data %}
+                        <tr>
+                            <td class="fw-semibold">{{ schedule.day.dayname }}</td>
+                            <td>
+                                <form method="POST" action="{% url 'set_schedule' batch.id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="day_id" value="{{ schedule.day.id }}">
+                                    <input type="time" name="timefrom" value="{{ schedule.timefrom|time:'H:i' }}" 
+                                           class="form-control form-control-sm">
+                            </td>
+                            <td>
+                                    <input type="time" name="timeto" value="{{ schedule.timeto|time:'H:i' }}" 
+                                           class="form-control form-control-sm">
+                            </td>
+                            <td>
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-sm btn-success" title="Save">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+                                    </div>
+                                </form> <!-- Close Save form -->
+
+                                {% if schedule.id %}
+                                <form method="POST" action="{% url 'delete_schedule' schedule.id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Delete"
+                                            onclick="return confirm('Are you sure you want to delete this schedule?')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 text-center">
+                <a href="{% url 'add_batch' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Batches
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        padding: 15px 20px;
+    }
+
+    .card-body {
+        padding: 25px;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table th {
+        font-weight: 600;
+        color: #495057;
+        background-color: #f8f9fa;
+    }
+
+    .table td {
+        vertical-align: middle;
+        padding: 12px 15px;
+    }
+
+    .form-control {
+        border-radius: 6px;
+        border: 1px solid #dee2e6;
+        padding: 8px 12px;
+    }
+
+    .form-control:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    .btn {
+        border-radius: 6px;
+        padding: 6px 12px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 0.875rem;
+    }
+
+    .btn-success {
+        background-color: #198754;
+        border-color: #198754;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .d-flex.gap-2 {
+        gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 15px;
+        }
+
+        .table td {
+            padding: 8px 10px;
+        }
+    }
+</style>
+{% endblock %}

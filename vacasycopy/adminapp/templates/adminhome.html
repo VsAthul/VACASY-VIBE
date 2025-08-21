@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VacasyVibe Admin Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% load static %}
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+            --light-text: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            min-height: 100vh;
+        }
+        
+        /* Navbar Styles */
+        .admin-navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0.8rem 1.5rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1030;
+        }
+        
+        .brand-logo {
+            font-weight: 700;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .brand-logo span {
+            color: var(--secondary-color);
+        }
+        
+        /* Sidebar Styles */
+        .admin-sidebar {
+            width: 250px;
+            height: 100vh;
+            background: var(--primary-color);
+            position: fixed;
+            top: 0;
+            left: -250px;
+            transition: all 0.3s;
+            z-index: 1020;
+            padding-top: 70px;
+        }
+        
+        .admin-sidebar.active {
+            left: 0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu li a {
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-menu li a:hover,
+        .sidebar-menu li a.active {
+            background: rgba(255,255,255,0.1);
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .sidebar-menu li a i {
+            width: 25px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 70px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .main-content.active {
+            margin-left: 250px;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: none;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            padding: 15px 20px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        /* Buttons */
+        .btn-admin {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-admin:hover {
+            background-color: #2980b9;
+            color: white;
+        }
+        
+        .btn-logout {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            background-color: #c0392b;
+            color: white;
+        }
+        
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 220px;
+            }
+            .main-content.active {
+                margin-left: 220px;
+            }
+        }
+    </style>
+    {% block stylecontent %}
+    {% endblock %}
+</head>
+<body>
+    <!-- Admin Navbar -->
+    <nav class="admin-navbar navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <button class="btn btn-sm btn-admin me-3" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand brand-logo" href="#">Vacasy<span>Vibe</span></a>
+            <div class="ms-auto">
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-logout">
+                    <i class="fas fa-sign-out-alt me-1"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="{% url 'adminhomes' %}" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="{% url 'categories' %}"><i class="fas fa-layer-group"></i> Course Categories</a></li>
+            <li><a href="{% url 'mngteacher' %}"><i class="fas fa-user-graduate"></i> Teacher Approvals</a></li>
+            <li><a href="{% url 'approvedteacher' %}"><i class="fas fa-user-slash"></i>Teachers List</a></li>
+            <li><a href="{% url 'activity' %}"><i class="fas fa-tasks"></i> Learning Activities</a></li>
+            <li><a href="{% url 'viewpayments' %}"><i class="fas fa-credit-card"></i> Payment Records</a></li>
+            
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content" id="content">
+        {% block content %}
+        <div class="container-fluid">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2><i class="fas fa-user-shield me-2"></i> Administrator Dashboard</h2>
+                <p class="mb-0">Comprehensive management for VacasyVibe educational platform</p>
+            </div>
+            
+            <!-- Dashboard Cards -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <i class="fas fa-tasks me-2"></i> Recent Activities
+                        </div>
+                        <div class="card-body">
+                            <p>New creative activity "Doodle Mania" has been added. Review student submissions and select showcase pieces.</p>
+                            <a href="{% url 'activity'%}" class="btn btn-admin mt-2">
+                                <i class="fas fa-arrow-right me-1"></i> Manage Activities
+                            </a>
+                            <img src="{% static 'mainstyle/img/doodle.png' %}" class="card-img mt-3" alt="Doodle Activity">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <i class="fas fa-user-graduate me-2"></i> Teacher Approvals
+                        </div>
+                        <div class="card-body">
+                            <p>5 new teacher applications awaiting your review. Ensure our educator team maintains the highest standards.</p>
+                            <a href="{% url 'mngteacher'%}" class="btn btn-admin mt-2">
+                                <i class="fas fa-arrow-right me-1"></i> Review Applications
+                            </a>
+                            <img src="{% static 'mainstyle/img/tchr.png' %}" class="card-img mt-3" alt="Teacher Management">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('content').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

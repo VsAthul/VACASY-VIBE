@@ -1,0 +1,23 @@
+{% if schedules %}
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>Time From</th>
+            <th>Time To</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for schedule in schedules %}
+        <tr>
+            <td>{{ schedule.day.dayname }}</td>
+            <td>{{ schedule.timefrom }}</td>
+            <td>{{ schedule.timeto }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No schedule available for this batch.</p>
+{% endif %}
+

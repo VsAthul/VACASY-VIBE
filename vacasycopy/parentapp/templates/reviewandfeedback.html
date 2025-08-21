@@ -1,0 +1,181 @@
+{% extends 'parentnav.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Messages Section -->
+    {% if messages %}
+    <div class="message-container">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show">
+            <i class="bi bi-{% if message.tags == 'error' %}exclamation-circle{% else %}check-circle{% endif %}-fill me-2"></i>
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0"><i class="bi bi-people-fill me-2"></i>Your Child's Teachers</h3>
+        </div>
+        <div class="card-body">
+            {% if teachers %}
+            <div class="row g-4">
+                {% for data in teachers %}
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <img src="{{ data.teacher.photo.url }}" class="rounded-circle me-3" width="80" height="80" alt="{{ data.teacher.name }}">
+                                <div>
+                                    <h5 class="mb-1">{{ data.teacher.name }}</h5>
+                                    <p class="text-muted mb-1">{{ data.teacher.qualification }}</p>
+                                    <p class="small mb-1"><i class="bi bi-telephone me-1"></i> {{ data.teacher.phone_number }}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="mb-2">Teaching Batches:</h6>
+                                {% for batch in data.batches %}
+                                <span class="badge bg-light text-dark mb-1">{{ batch.batchname }}</span>
+                                {% endfor %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="mb-2">Teaching Your Child:</h6>
+                                {% for child in data.children %}
+                                <span class="badge  bg-opacity-10 text-primary mb-1">{{ child.name }}</span>
+                                {% endfor %}
+                            </div>
+                            
+                            <div class="border-top pt-3">
+                                {% if data.review %}
+                                <div class="mb-2">
+                                    <h6>Your Rating:</h6>
+                                    <div class="rating-display">
+                                        {% for i in "12345" %}
+                                        <i class="bi bi-star{% if i|add:"0" <= data.review.rating %}fill text-warning{% else %}-fill text-muted{% endif %}"></i>
+                                        {% endfor %}
+                                        <small class="text-muted ms-2">{{ data.review.created_at|date:"M d, Y" }}</small>
+                                    </div>
+                                    {% if data.review.review %}
+                                    <div class="mt-2 p-2 bg-light rounded">
+                                        <p class="mb-0">{{ data.review.review }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#ratingModal{{ data.teacher.id }}">
+                                    <i class="bi bi-pencil-square me-1"></i>
+                                    {% if data.review %}Update Review{% else %}Leave Review{% endif %}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating Modal -->
+                <div class="modal fade" id="ratingModal{{ data.teacher.id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Rate {{ data.teacher.name }}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <form method="post" action="{% url 'submit_review' data.teacher.id %}">
+                                {% csrf_token %}
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Select Child</label>
+                                        <select class="form-select" name="child_id" required>
+                                            <option value="">Select your child</option>
+                                            {% for child in data.children %}
+                                            <option value="{{ child.id }}" {% if data.review and data.review.child_id == child.id %}selected{% endif %}>{{ child.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Rating</label>
+                                        <div class="rating-input">
+                                            {% for i in "54321" %}
+                                            <input type="radio" id="star{{ i }}-{{ data.teacher.id }}" name="rating" value="{{ i }}" 
+                                                   {% if data.review and data.review.rating == i|add:"0" %}checked{% endif %} required>
+                                            <label for="star{{ i }}-{{ data.teacher.id }}" class="bi bi-star-fill"></label>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Review (Optional)</label>
+                                        <textarea class="form-control" name="review" rows="3">{% if data.review %}{{ data.review.review }}{% endif %}</textarea>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <i class="bi bi-person-x text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-2">No teachers assigned to your children yet</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .rating-input {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+    }
+    .rating-input input {
+        display: none;
+    }
+    .rating-input label {
+        font-size: 1.5rem;
+        color: #ddd;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    .rating-input input:checked ~ label,
+    .rating-input input:hover ~ label {
+        color: #ffc107;
+    }
+    .rating-input label:hover,
+    .rating-input label:hover ~ label {
+        color: #ffc107;
+    }
+    .rating-display i {
+        font-size: 1.2rem;
+    }
+    .card {
+        border-radius: 10px;
+    }
+    .card:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+</style>
+
+<script>
+    // Auto-dismiss messages after 5 seconds
+    setTimeout(function() {
+        var alerts = document.querySelectorAll('.alert')
+        alerts.forEach(function(alert) {
+            var bsAlert = new bootstrap.Alert(alert)
+            bsAlert.close()
+        })
+    }, 5000)
+</script>
+{% endblock %}

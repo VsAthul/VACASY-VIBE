@@ -1,0 +1,357 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Vacasy Vibe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts for Academic Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+    {% block stylecontent %}
+    {% endblock %}
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --success-color: #2ecc71;
+            --dark-color: #34495e;
+            --sidebar-width: 280px;
+        }
+        
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f5f7fa;
+            overflow-x: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--secondary-color);
+            color: white;
+            height: 100vh;
+            padding: 30px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar img:hover {
+            transform: scale(1.05);
+        }
+        
+        .teacher-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .teacher-role {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+        
+        .sidebar .nav-item {
+            width: 100%;
+            margin: 8px 0;
+        }
+        
+        .sidebar .nav-item a {
+            text-decoration: none;
+            color: white;
+            background: transparent;
+            padding: 12px 20px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .sidebar .nav-item a:hover, 
+        .sidebar .nav-item a.active {
+            background: var(--primary-color);
+            transform: translateX(5px);
+        }
+        
+        .sidebar .nav-item a i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            width: calc(100% - var(--sidebar-width));
+            background: white;
+            color: var(--secondary-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #eee;
+        }
+        
+        .navbar .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .logout-btn {
+            background: var(--accent-color);
+            padding: 8px 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .logout-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Main Content Styles */
+        .content {
+            flex-grow: 1;
+            padding: 90px 30px 30px;
+            margin-left: var(--sidebar-width);
+            background: #f5f7fa;
+        }
+        
+        /* Card Styles */
+        .quote-card {
+            background: white;
+            border-left: 5px solid var(--primary-color);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .quote-card blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+        
+        .quote-card .blockquote-footer {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dashboard-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .dashboard-card p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .dashboard-card:hover img {
+            transform: scale(1.02);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -280px;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .navbar {
+                width: 100%;
+                left: 0;
+            }
+            
+            .content {
+                margin-left: 0;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-accent {
+            color: var(--accent-color);
+        }
+        
+        .bg-light-custom {
+            background: var(--light-color);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="{% static 'mainstyle/img/tchravatar.png' %}" alt="Teacher Profile" class="sidebar-img">
+            <h5 class="teacher-name">Our Teachers Our Pride</h5>
+            <p class="teacher-role">Educator</p>
+        </div>
+        
+        <div class="nav-item"><a href="{% url 'teacherhome' %}" class="active"><i class="bi bi-house-door"></i> Dashboard</a></div>
+        <div class="nav-item"><a href="{% url 'update_teacher_profile' %}"><i class="bi bi-person"></i> My Profile</a></div>
+        <div class="nav-item"><a href="{% url 'add_batch' %}"><i class="bi bi-people"></i> Create Batch</a></div>
+        <div class="nav-item"><a href="{% url 'classlink' %}"><i class="bi bi-calendar-plus"></i> Schedule Class</a></div>
+        
+        <div class="nav-item"><a href="{% url 'startclass' %}"><i class="bi bi-clipboard-check"></i> Attendance</a></div>
+        <div class="nav-item"><a href="{% url 'teacher_batches' %}"><i class="bi bi-journal-text"></i> Student Roster</a></div>
+    </div>
+
+    <div class="content">
+        <nav class="navbar">
+            <h4 class="navbar-brand">Educator Dashboard</h4>
+            <a href="{% url 'logout' %}" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </nav>
+        
+        <div class="container-fluid">
+            {% block content %}
+                <div class="quote-card">
+                    <blockquote class="blockquote">
+                        <p>"The art of teaching is the art of assisting discovery."</p>
+                        <footer class="blockquote-footer">Mark Van Doren</footer>
+                    </blockquote>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="dashboard-card">
+                            <h3>Welcome Back, Professor!</h3>
+                            <p>Ready to inspire your students? <strong>Your next class</strong> is scheduled for tomorrow. Review your lesson plan and prepare your materials to create an engaging learning experience.</p>
+                            <a href="{% url 'classlink' %}">
+                                <img src="{% static 'mainstyle/img/tchhm1.png' %}" class="img-fluid" alt="Class Preparation">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="dashboard-card">
+                            <h3>Student Updates</h3>
+                            <p>5 new students have enrolled in your courses this week. Review their profiles to understand their learning backgrounds and tailor your approach accordingly.</p>
+                            <a href="{% url 'teacher_batches'%}">
+                                <img src="{% static 'mainstyle/img/tchrhmchild1.png' %}" class="img-fluid" alt="New Students">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="quote-card">
+                            <blockquote class="blockquote">
+                                <p>"Education is not the filling of a pail, but the lighting of a fire."</p>
+                                <footer class="blockquote-footer">William Butler Yeats</footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple script to toggle sidebar on mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            // You can add any JavaScript functionality here if needed
+            // For example, to highlight the current page in the sidebar
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.sidebar .nav-item a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

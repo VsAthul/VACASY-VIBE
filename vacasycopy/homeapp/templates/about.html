@@ -1,0 +1,71 @@
+{% extends 'indexnav.html' %}
+{% load static %}
+{% block content %}
+<style>
+    /* About Us Section Styling */
+.about-img {
+    max-height: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.about-img img {
+    object-fit: cover;
+    height: 100%;
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+    transition: all 0.3s ease;
+}
+
+.bg-light:hover {
+    background-color: #e9ecef !important;
+}
+
+h1, h2 {
+    color: #343a40;
+    font-weight: 600;
+}
+
+p {
+    color: #6c757d;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    background-color:rgb(255, 123, 0);
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color:rgb(239, 161, 44);
+}
+</style>
+    <!-- About Us Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h1 class="mb-3">About Vacasy Vibe</h1>
+                <p>Discover the heart of Vacasy Vibe—where innovation meets education to shape brighter futures.</p>
+            </div>
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="about-img position-relative overflow-hidden rounded">
+                        <img class="img-fluid w-100" src="{% static 'mainstyle/img/aboutus.png' %}" alt="About Vacasy Vibe">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                    <div class="bg-light rounded p-5">
+                        <h2 class="mb-4">Our Mission</h2>
+                        <p class="mb-4">At Vacasy Vibe, we’re dedicated to empowering young minds through world-class education. Our platform connects passionate teachers with eager learners, fostering a community where creativity, growth, and opportunity thrive.</p>
+                        <h2 class="mb-4">Who We Are</h2>
+                        <p class="mb-4">We’re a team of educators, innovators, and dreamers committed to revolutionizing learning. Vacasy Vibe is more than a platform—it’s a movement to elevate education for every child and family.</p>
+                        <a href="{% url 'parentreg'%}" class="btn btn-primary py-3 px-5">Join Us Today</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About Us End -->
+{% endblock %}

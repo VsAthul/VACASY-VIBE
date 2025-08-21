@@ -1,0 +1,521 @@
+{% extends 'parentnav.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    :root {
+        --primary-color: #5D5FEF;
+        --secondary-color: #FF7D50;
+        --light-color: #F8F9FA;
+        --dark-color: #212529;
+        --success-color: #28a745;
+        --info-color: #17a2b8;
+        --warning-color: #ffc107;
+    }
+
+    .progress-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .progress-header {
+        text-align: center;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .progress-header h4 {
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 15px;
+        display: inline-block;
+        position: relative;
+    }
+
+    .progress-header h4:after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        border-radius: 4px;
+    }
+
+    .form-select-wrapper {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    .form-select-wrapper:after {
+        content: '▼';
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        color: var(--primary-color);
+        pointer-events: none;
+    }
+
+    .form-select {
+        border-radius: 10px;
+        padding: 12px 20px;
+        border: 2px solid #e9ecef;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        appearance: none;
+        background-color: white;
+    }
+
+    .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(93, 95, 239, 0.2);
+    }
+
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        border-top: 4px solid var(--primary-color);
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-card.highlight {
+        border-top-color: var(--success-color);
+    }
+
+    .stat-card.warning {
+        border-top-color: var(--warning-color);
+    }
+
+    .stat-card.info {
+        border-top-color: var(--info-color);
+    }
+
+    .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin: 10px 0;
+    }
+
+    .stat-card.highlight .stat-value {
+        color: var(--success-color);
+    }
+
+    .stat-card.warning .stat-value {
+        color: var(--warning-color);
+    }
+
+    .stat-card.info .stat-value {
+        color: var(--info-color);
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .progress-table-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table-dark {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+        color: white;
+        border: none;
+    }
+
+    .table-dark th {
+        border: none;
+        padding: 15px;
+        font-weight: 600;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    .table tbody tr:hover {
+        background-color: rgba(93, 95, 239, 0.05);
+    }
+
+    .chart-container {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+    }
+
+    .certificate-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .certificate-btn {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--success-color), #1e7e34);
+        color: white;
+        border: none;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .certificate-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        color: white;
+    }
+
+    .certificate-btn i {
+        margin-right: 8px;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 40px;
+        color: #6c757d;
+    }
+
+    @media (max-width: 768px) {
+        .stats-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .progress-container {
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="progress-container">
+    <div class="progress-header">
+        <h4>📊 Student Progress Dashboard</h4>
+        <p class="text-muted">Track your child's academic performance and achievements</p>
+    </div>
+
+    <!-- Student and Batch Selection -->
+    <div class="form-select-wrapper">
+        <label for="studentSelect" class="form-label">Select Student:</label>
+        <select id="studentSelect" class="form-select" onchange="fetchBatches(this.value)">
+            <option value="">-- Select Student --</option>
+            {% for child in children %}
+                <option value="{{ child.id }}">{{ child.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-select-wrapper">
+        <label for="batchSelect" class="form-label">Select Batch:</label>
+        <select id="batchSelect" class="form-select" onchange="fetchProgress()">
+            <option value="">-- Select Batch --</option>
+        </select>
+    </div>
+     <!-- Certificate Download -->
+     <div class="certificate-container" id="certBtnContainer">
+        <a id="downloadCertBtn" class="certificate-btn" style="display:none;" href="#">
+            <i class="fas fa-certificate"></i> Download Certificate
+        </a>
+    </div> <br>
+
+    <!-- Progress Section -->
+    <div id="progressSection" style="display:none;">
+        <!-- Statistics Cards -->
+        <div class="stats-container" id="statsContainer">
+            <!-- Will be populated by JavaScript -->
+        </div>
+
+        <!-- Progress Table -->
+        <div class="progress-table-container">
+            <table class="table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Details</th>
+                        <th>Score (Out of 25)</th>
+                        <th>Performance</th>
+                    </tr>
+                </thead>
+                <tbody id="progressTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Progress Chart -->
+        <div class="chart-container">
+            <canvas id="progressChart"></canvas>
+        </div>
+
+       
+    </div>
+
+    <!-- Empty State -->
+    <div id="noData" class="no-data" style="display:none;">
+        <i class="fas fa-chart-line fa-3x mb-3" style="color: #e9ecef;"></i>
+        <h5>No progress data available</h5>
+        <p>Select a student and batch to view progress records</p>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.0.2"></script>
+
+<!-- JavaScript -->
+<script>
+    let progressChartInstance = null;
+
+    function fetchBatches(childId) {
+        if (!childId) {
+            document.getElementById("progressSection").style.display = "none";
+            document.getElementById("noData").style.display = "block";
+            return;
+        }
+
+        fetch(`/get-batches/${childId}/`)
+        .then(response => response.json())
+        .then(data => {
+            const batchSelect = document.getElementById("batchSelect");
+            batchSelect.innerHTML = "<option value=''>-- Select Batch --</option>";
+            data.batches.forEach(batch => {
+                batchSelect.innerHTML += `<option value="${batch.id}">${batch.batchname}</option>`;
+            });
+
+            document.getElementById("progressSection").style.display = "none";
+            document.getElementById("downloadCertBtn").style.display = "none";
+            document.getElementById("noData").style.display = "block";
+        });
+    }
+
+    function fetchProgress() {
+        const childId = document.getElementById("studentSelect").value;
+        const batchId = document.getElementById("batchSelect").value;
+
+        if (!childId || !batchId) {
+            document.getElementById("noData").style.display = "block";
+            return;
+        }
+
+        fetch(`/get-progress/${childId}/${batchId}/`)
+        .then(response => response.json())
+        .then(data => {
+            const progressTable = document.getElementById("progressTable");
+            const certBtn = document.getElementById("downloadCertBtn");
+            const statsContainer = document.getElementById("statsContainer");
+            const noData = document.getElementById("noData");
+
+            progressTable.innerHTML = "";
+            const labels = [];
+            const scores = [];
+            let totalScore = 0;
+            let highestScore = 0;
+            let improvement = 0;
+
+            if (data.progress.length === 0) {
+                noData.style.display = "block";
+                document.getElementById("progressSection").style.display = "none";
+                return;
+            } else {
+                noData.style.display = "none";
+                document.getElementById("progressSection").style.display = "block";
+
+                // Calculate statistics
+                data.progress.forEach((record, index) => {
+                    const score = record.score;
+                    totalScore += score;
+                    
+                    if (score > highestScore) {
+                        highestScore = score;
+                    }
+                    
+                    if (index > 0) {
+                        improvement += (score - data.progress[index-1].score);
+                    }
+
+                    // Determine performance indicator
+                    let performance = '';
+                    if (index > 0) {
+                        const prevScore = data.progress[index-1].score;
+                        if (score > prevScore) {
+                            performance = `<span class="text-success"><i class="fas fa-arrow-up"></i> +${score - prevScore}</span>`;
+                        } else if (score < prevScore) {
+                            performance = `<span class="text-danger"><i class="fas fa-arrow-down"></i> ${score - prevScore}</span>`;
+                        } else {
+                            performance = `<span class="text-muted"><i class="fas fa-equals"></i> 0</span>`;
+                        }
+                    }
+
+                    progressTable.innerHTML += `
+                        <tr>
+                            <td>${record.date}</td>
+                            <td>${record.details}</td>
+                            <td>${record.score}</td>
+                            <td>${performance}</td>
+                        </tr>
+                    `;
+                    labels.push(record.date);
+                    scores.push(record.score);
+                });
+
+                const averageScore = (totalScore / data.progress.length).toFixed(1);
+                const improvementPerRecord = (improvement / (data.progress.length - 1)).toFixed(1);
+
+                // Update statistics cards
+                statsContainer.innerHTML = `
+                    <div class="stat-card highlight">
+                        <div class="stat-label">Average Score</div>
+                        <div class="stat-value">${averageScore}</div>
+                        <small>Out of 25</small>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-label">Highest Score</div>
+                        <div class="stat-value">${highestScore}</div>
+                        <small>Best performance</small>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-label">Improvement Rate</div>
+                        <div class="stat-value">${improvementPerRecord > 0 ? '+' : ''}${improvementPerRecord}</div>
+                        <small>Per assessment</small>
+                    </div>
+                `;
+            }
+
+            // Certificate button
+            if (data.certificate_issued === true) {
+                certBtn.href = `/download-certificate/${childId}/${batchId}/`;
+                certBtn.style.display = "inline-block";
+            } else {
+                certBtn.style.display = "none";
+            }
+
+            updateChart(labels, scores);
+        })
+        .catch(error => {
+            console.error("Error fetching progress:", error);
+        });
+    }
+
+    function updateChart(labels, data) {
+        const ctx = document.getElementById("progressChart").getContext("2d");
+        
+        if (progressChartInstance) {
+            progressChartInstance.destroy();
+        }
+
+        // Calculate average line
+        const average = data.reduce((a, b) => a + b, 0) / data.length;
+
+        progressChartInstance = new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Score",
+                        data: data,
+                        borderColor: "rgba(93, 95, 239, 1)",
+                        backgroundColor: "rgba(93, 95, 239, 0.1)",
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointBackgroundColor: "rgba(93, 95, 239, 1)",
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        fill: true
+                    },
+                    {
+                        label: "Average",
+                        data: Array(data.length).fill(average),
+                        borderColor: "rgba(255, 125, 80, 1)",
+                        borderWidth: 1,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 25,
+                        ticks: {
+                            stepSize: 5
+                        },
+                        grid: {
+                            color: "rgba(0, 0, 0, 0.05)"
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                annotation: {
+                    annotations: [
+                        {
+                            type: 'line',
+                            mode: 'horizontal',
+                            scaleID: 'y',
+                            value: average,
+                            borderColor: 'rgba(255, 125, 80, 1)',
+                            borderWidth: 1,
+                            borderDash: [5, 5],
+                            label: {
+                                content: 'Average: ' + average.toFixed(1),
+                                enabled: true,
+                                position: 'right'
+                            }
+                        }
+                    ]
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

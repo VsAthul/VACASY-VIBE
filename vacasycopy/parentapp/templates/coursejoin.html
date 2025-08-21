@@ -1,0 +1,161 @@
+{% extends 'parentnav.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container text-center">
+    <h3>{{ teacher.name }}'s Batches</h3>
+    {% for batch in batches %}
+    <button class="btn btn-primary m-2" onclick="loadSchedule({{ batch.id }})">
+        {{ batch.batchname }}
+    </button>
+    {% endfor %}
+</div>
+
+<div id="schedule-container" class="mt-4"></div>
+
+<!-- Displaying Parent's Children Below the Batches -->
+<div class="mt-4">
+    <h4>Your Children</h4>
+    <div class="row">
+        {% for child in children %}
+        <div class="col-md-3 text-center">
+            <img src="{{ child.photo.url }}" alt="{{ child.name }}" class="rounded-circle" width="60" height="60">
+            <p>{{ child.name }}</p>
+            <input type="checkbox" name="selected_children" value="{{ child.id }}">
+        </div>
+        {% empty %}
+        <p>No children found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Payment Selection -->
+<div class="container mt-4">
+    <h4 class="text-center">Select Payment Method</h4>
+    <div class="text-center">
+        <select id="payment-method" class="form-select w-50 mx-auto" onchange="showPaymentOption()">
+            <option value="">-- Select Payment Method --</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="upi">UPI</option>
+        </select>
+    </div>
+</div>
+
+<!-- Card Payment Section -->
+<div id="card-payment" class="container mt-4" style="display: none;">
+    <h4 class="text-center">Pay with Card</h4>
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <input type="text" class="form-control mb-2" placeholder="Card Number" required>
+            <input type="text" class="form-control mb-2" placeholder="MM/YY" required>
+            <input type="text" class="form-control mb-2" placeholder="CVV" required>
+           
+        </div>
+    </div>
+</div>
+
+<!-- UPI Payment Section -->
+<div id="upi-payment" class="container mt-4 text-center" style="display: none;">
+    <h4>Pay via UPI</h4>
+    <canvas id="upi-qr" width="200" height="200"></canvas>  <!-- QR Code Will Be Generated Here -->
+    <p>Scan to Pay Advance 100</p>
+</div>
+
+<!-- Join This Batch Button -->
+<div class="text-center mt-3">
+    <button class="btn btn-success" onclick="joinBatch()">Join This Batch</button>
+</div>
+
+<div class="d-flex justify-content-end mt-4">
+    <button class="btn btn-primary" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- Include QRious.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+<script>
+    let selectedBatchId = null;
+
+    function goBack() {
+        window.history.back();
+    }
+
+    function loadSchedule(batchId) {
+        console.log("Loading schedule for batch ID:", batchId);
+        selectedBatchId = batchId;
+
+        fetch(`/batch/schedule/${batchId}/`)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("schedule-container").innerHTML = data;
+        })
+        .catch(error => console.error("Error fetching schedule:", error));
+    }
+
+    function joinBatch() {
+        if (!selectedBatchId) {
+            alert("Please select a batch first.");
+            return;
+        }
+
+        let selectedChildren = [];
+        document.querySelectorAll('input[name="selected_children"]:checked').forEach(child => {
+            selectedChildren.push(child.value);
+        });
+
+        if (selectedChildren.length === 0) {
+            alert("Please select at least one child.");
+            return;
+        }
+
+        fetch('/join-batch/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({
+                batch_id: selectedBatchId,
+                children: selectedChildren
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(" 100 will be automatically deducted from your wallet as an advance for enrollment rest of payment can be done in payment tab in nav bar.");
+                alert(data.message);
+                location.reload();
+            } else {
+                alert("⚠ " + data.message);
+            }
+        })
+        .catch(error => console.error("Error joining batch:", error));
+    }
+
+    function showPaymentOption() {
+        let method = document.getElementById("payment-method").value;
+        document.getElementById("card-payment").style.display = (method === "card") ? "block" : "none";
+        document.getElementById("upi-payment").style.display = (method === "upi") ? "block" : "none";
+
+        if (method === "upi") {
+            generateUPIQRCode();
+        }
+    }
+
+    function generateUPIQRCode() {
+        let upiID = "yourupi@upi";  // Replace with actual UPI ID
+        let upiLink = `upi://pay?pa=${upiID}&pn=Your%20Name&am=1000&cu=INR&tn=Batch%20Payment`;
+
+        let qr = new QRious({
+            element: document.getElementById("upi-qr"),
+            value: upiLink,
+            size: 200
+        });
+    }
+
+    function processPayment(method) {
+        alert("Payment of ₹1000 via " + (method === "card" ? "Card" : "UPI") + " has been processed successfully!");
+    }
+</script>
+
+{% endblock %}

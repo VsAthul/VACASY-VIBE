@@ -1,0 +1,182 @@
+{% extends 'parentnav.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Left Side: Child & Batch Selection -->
+        <div class="col-md-4">
+            <h4 class="mb-3 text-primary">Child & Enrollment</h4>
+            <ul class="list-group shadow-sm">
+                {% for item in child_batches %}
+                    <li class="list-group-item">
+                        <h5 class="mb-2">{{ item.child.name }}</h5>
+                        {% for batch in item.batches %}
+                            <button class="btn btn-outline-primary btn-sm batch-btn w-100 text-start mb-2"
+                                    data-batch="{{ batch.batch_id }}" 
+                                    data-child="{{ item.child.id }}">
+                                📌 {{ batch.batchname }}
+                            </button>
+                        {% empty %}
+                            <p class="text-muted">No batches enrolled</p>
+                        {% endfor %}
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted">No children found</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Right Side: Payment Invoice -->
+        <div class="col-md-8">
+            <h4 class="mb-3 text-primary">Payment Invoice</h4>
+            <div id="payment-bill" class="card shadow-sm p-4" style="display: none;">
+                <div class="text-center mb-3">
+                    <h5 class="text-uppercase fw-bold">Payment Receipt</h5>
+                    <p class="text-muted">Issued on: <span id="bill-date"></span></p>
+                    <hr>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">👤 Child Details</h6>
+                        <p><strong>Name:</strong> <span id="bill-child-name"></span></p>
+                        <p><strong>📅 Joined On:</strong> <span id="bill-joining-date"></span></p>
+                        <p><strong>📆 Months Enrolled:</strong> <span id="bill-months"></span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">📌 Batch & Teacher</h6>
+                        <p><strong>👨‍🏫 Teacher:</strong> <span id="bill-teacher-name"></span></p>
+                        <p><strong>📚 Course:</strong> <span id="bill-category"></span></p>
+                        <p><strong>📌 Batch Name:</strong> <span id="bill-batch-name"></span></p>
+                        <p><strong>💰 Monthly Fee:</strong> ₹<span id="bill-fee"></span></p>
+                    </div>
+                </div>
+
+                <hr>
+                <h6 class="fw-bold">💳 Payment Summary</h6>
+                <p><strong>📜 Total Expected:</strong> ₹<span id="bill-total-expected"></span></p>
+                <p><strong>✔️ Total Paid:</strong> ₹<span id="bill-total-paid"></span></p>
+                <p class="text-danger fw-bold"><strong>❗ Due Amount:</strong> ₹<span id="bill-due"></span></p>
+            </div>
+                <div class="text-center mt-3">
+                    <button class="btn btn-primary" id="payFeeBtn" style="display: none;">💳 Pay Fee</button>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-success" onclick="printBill()">🖨️ Print Receipt</button>
+                </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal fade" id="payFeeModal" tabindex="-1" aria-labelledby="payFeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">💰 Pay Fee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="paymentForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="payAmount" class="form-label">Enter Amount (Max: ₹<span id="maxDueAmount"></span>)</label>
+                        <input type="tel" class="form-control" id="payAmount" min="1" required>
+                    </div>
+                    <input type="hidden" id="hiddenBatchId">
+                    <input type="hidden" id="hiddenChildId">
+                    <button type="submit" class="btn btn-success w-100">✅ Confirm Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".batch-btn").click(function () {
+            var batchId = $(this).data("batch");
+            var childId = $(this).data("child");
+
+            $.get("/get_payment_details/" + batchId + "/" + childId + "/", function (response) {
+                if (response.batch_info.length > 0) {
+                    var payment = response.batch_info[0];
+
+                    $("#bill-child-name").text(payment.child_name);
+                    $("#bill-joining-date").text(payment.joining_date);
+                    $("#bill-months").text(payment.months_enrolled);
+                    $("#bill-category").text(payment.category_name);
+                    $("#bill-batch-name").text(payment.batch_name);
+                    $("#bill-teacher-name").text(payment.teacher_name);
+                    $("#bill-fee").text(payment.teacher_fee);
+                    $("#bill-total-expected").text(payment.total_expected);
+                    $("#bill-total-paid").text(payment.total_paid);
+                    $("#bill-due").text(payment.due_amount);
+                    $("#bill-date").text(new Date().toLocaleDateString());
+
+                    $("#payFeeBtn").show().off("click").on("click", function () {
+                        $("#maxDueAmount").text(payment.due_amount);
+                        $("#hiddenBatchId").val(batchId);
+                        $("#hiddenChildId").val(childId);
+                        $("#payFeeModal").modal("show");
+                    });
+
+                    $("#payment-bill").fadeIn();
+                } else {
+                    $("#payment-bill").hide();
+                    $("#payFeeBtn").hide();
+                }
+            }).fail(function () {
+                alert("Error loading payment details");
+            });
+        });
+
+        $("#paymentForm").submit(function (e) {
+            e.preventDefault();
+            var amount = parseFloat($("#payAmount").val());
+            var dueAmount = parseFloat($("#maxDueAmount").text());
+            var batchId = $("#hiddenBatchId").val();
+            var childId = $("#hiddenChildId").val();
+
+            if (amount > dueAmount) {
+                alert("Amount cannot be greater than due amount!");
+                return;
+            }
+
+            $.ajax({
+                url: "/save_payment/",
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    batch_id: batchId,
+                    child_id: childId,
+                    amount: amount
+                }),
+                headers: { "X-CSRFToken": "{{ csrf_token }}" },
+                success: function (response) {
+                    alert(response.message);
+                    location.reload();
+                },
+                error: function () {
+                    alert("Error processing payment.");
+                }
+            });
+        });
+    });
+
+    function printBill() {
+        var printContent = document.getElementById("payment-bill").innerHTML;
+        var originalContent = document.body.innerHTML;
+
+        document.body.innerHTML = printContent;
+        window.print();
+        document.body.innerHTML = originalContent;
+        location.reload();
+    }
+</script>
+
+{% endblock %}

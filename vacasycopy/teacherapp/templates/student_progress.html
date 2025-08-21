@@ -1,0 +1,183 @@
+{% extends 'teacherhome.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="mb-3">
+        <button class="btn btn-secondary" onclick="history.back();">← Back</button>
+    </div>
+
+    <div class="row">
+        <!-- Left Column: Student Details -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <img src="{{ child.photo.url }}" class="rounded-circle mb-3" width="100" height="100">
+                    <h5>{{ child.name }}</h5>
+                    <p><strong>Gender:</strong> {{ child.gender }}</p>
+                    <p><strong>DOB:</strong> {{ child.dob }}</p>
+                    <p><strong>Hobbies:</strong> {{ child.hobbies|default:"N/A" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Student Progress -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between">
+                    <h5 class="mb-0">Progress Records</h5>
+                    <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#addProgressModal">
+                        + Add New Record
+                    </button>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Details</th>
+                                <th>Score (out of 25)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in progress_records %}
+                                <tr>
+                                    <td>{{ record.date }}</td>
+                                    <td>{{ record.details }}</td>
+                                    <td>{{ record.score }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">No progress records available.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Line Chart for Student Progress -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Student Progress Chart</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Progress Modal -->
+<div class="modal fade" id="addProgressModal" tabindex="-1" aria-labelledby="addProgressModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addProgressModalLabel">Add Progress Record</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="progressForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Details</label>
+                        <textarea class="form-control" id="progressDetails" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Score (out of 25)</label>
+                        <input type="number" class="form-control" id="progressScore" min="0" max="25" required>
+                    </div>
+                    <input type="hidden" id="childId" value="{{ child.id }}">
+                    <input type="hidden" id="batchId" value="{{ batch.id }}">
+                    <button type="submit" class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js (For Line Chart) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Get Progress Data from Django Template
+    var progressData = [
+        {% for record in progress_records %}
+            { date: "{{ record.date }}", score: {{ record.score }} },
+        {% endfor %}
+    ];
+
+    // Extract Dates & Scores for Chart
+    var labels = progressData.map(record => record.date);
+    var scores = progressData.map(record => record.score);
+
+    // Chart.js - Line Chart
+    var ctx = document.getElementById("progressChart").getContext("2d");
+    var progressChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Score (out of 25)",
+                data: scores,
+                borderColor: "blue",
+                backgroundColor: "rgba(0, 0, 255, 0.2)",
+                borderWidth: 2,
+                pointRadius: 5,
+                pointBackgroundColor: "blue",
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 25
+                }
+            }
+        }
+    });
+
+    // Handle Progress Form Submission
+    document.getElementById("progressForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var details = document.getElementById("progressDetails").value;
+        var score = document.getElementById("progressScore").value;
+        var childId = document.getElementById("childId").value;
+        var batchId = document.getElementById("batchId").value;
+        var csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+        fetch("/add-progress/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken
+            },
+            body: JSON.stringify({
+                child_id: childId,
+                batch_id: batchId,
+                details: details,
+                score: score
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert("Failed to add progress record.");
+            }
+        })
+        .catch(error => console.error("Error:", error));
+    });
+</script>
+
+<!-- Bootstrap CSS & JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

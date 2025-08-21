@@ -1,0 +1,75 @@
+{% extends 'parentnav.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Child Profiles</h2>
+
+    <!-- Messages for Success or Errors -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        {% for child in children %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm text-center">
+                    <div class="card-body">
+                        <!-- Child Profile Picture -->
+                        <img src="{{ child.photo.url }}" class="rounded-circle border" alt="Child Image" 
+                             style="width: 80px; height: 80px; object-fit: cover; margin-bottom: 10px;">
+                        
+                        <h5 class="card-title mb-1">{{ child.name }}</h5>
+                        <p class="text-muted" style="font-size: 14px;">
+                            <strong>DOB:</strong> {{ child.dob }} <br>
+                            <strong>Gender:</strong> {{ child.get_gender_display }} <br>
+                            <strong>Hobbies:</strong> {{ child.hobbies|default:"N/A" }}
+                        </p>
+
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#createLoginModal{{ child.id }}"
+                        {% if child.id in child_ids_with_login %} disabled {% endif %}>
+                        Create Login
+                    </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Login Modal -->
+            <div class="modal fade" id="createLoginModal{{ child.id }}" tabindex="-1" aria-labelledby="modalLabel{{ child.id }}" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Create Login for {{ child.name }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="modal-body">
+                                <input type="hidden" name="child_id" value="{{ child.id }}">
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" name="password" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-success">Create</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

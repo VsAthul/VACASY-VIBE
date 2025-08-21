@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Dashboard - Vacasy Vibe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #1a3c34;
+            --secondary-color: #f4c430;
+            --accent-color: #d9534f;
+            --light-color: #F5DEB3;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+        
+        body {
+            background: url("{% static 'mainstyle/img/whitebg.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: var(--text-color);
+            padding-top: 60px;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: var(--primary-color);
+            height: 60px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+        
+        .navbar-brand {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logout-btn {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 6px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #c12e2a;
+            color: var(--white);
+            text-decoration: none;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--primary-color);
+            height: calc(100vh - 60px);
+            position: fixed;
+            top: 60px;
+            left: 0;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 1020;
+        }
+        
+        .sidebar h4 {
+            color: var(--light-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .batch-btn {
+            width: 100%;
+            background: var(--light-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 25px;
+            text-align: left;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .batch-btn:hover {
+            background: var(--secondary-color);
+            transform: translateX(5px);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .welcome-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .schedule-table th {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .schedule-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Activities Carousel */
+        .activities-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 350px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            z-index: 1010;
+            transition: all 0.3s ease;
+        }
+        
+        .activities-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activities-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+        
+        .carousel-item h5 {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .carousel-item p {
+            margin-bottom: 5px;
+        }
+        
+        .carousel-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .carousel-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -250px;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .activities-container {
+                position: static;
+                width: 100%;
+                margin-top: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .welcome-card, .schedule-table {
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md">
+        <div class="container-fluid">
+            <span class="navbar-brand">Child Dashboard</span>
+            <button class="navbar-toggler d-md-none" type="button" onclick="toggleSidebar()">
+                <i class="bi bi-list" style="color: white; font-size: 1.5rem;"></i>
+            </button>
+            <a href="{% url 'logout' %}" class="logout-btn">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h4><i class="bi bi-book me-2"></i>Enrolled Batches</h4>
+        {% for batch in batches %}
+            <button class="batch-btn" onclick="loadSchedule('{{ batch.batch_id.id }}')">
+                <i class="bi bi-collection-play me-2"></i> {{ batch.batch_id.batchname }}
+            </button>
+        {% empty %}
+            <p class="text-white">No batches enrolled.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <h2><i class="bi bi-emoji-smile me-2"></i>Welcome to Vacasy Vibe!</h2>
+            <p class="text-muted">Select a batch from the sidebar to view your class schedule and access your learning materials.</p>
+        </div>
+
+        <!-- Schedule Section -->
+        <h2><i class="bi bi-calendar3 me-2"></i>Class Schedule</h2>
+        <div id="schedule-container">
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>Please select a batch to view its schedule.
+            </div>
+        </div>
+    </div>
+
+    <!-- Activities Carousel (Our Class section preserved exactly as is) -->
+    <div id="activityCarousel" class="carousel slide activities-container" data-bs-ride="carousel">
+        <h2><i class="bi bi-megaphone me-2"></i>Latest Activities</h2>
+        <div class="carousel-inner">
+            {% for activity in activity %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <h5>{{ activity.title }}</h5>
+                    <p><b>Description:</b> {{ activity.description }}</p>
+                    <p><b>Posted On:</b> {{ activity.posted_on|date:"F d, Y h:i A" }}</p>
+                    <p><b>Contact No:</b> {{ activity.contact_no }}</p>
+                    <p><b>Email:</b> <a href="mailto:{{ activity.email }}">{{ activity.email }}</a></p>
+                </div>
+            {% empty %}
+                <div class="carousel-item active">
+                    <h5>No Activities</h5>
+                    <p>No updates available at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#activityCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#activityCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <script>
+        function getCSRFToken() {
+            return document.cookie.split('; ').find(row => row.startsWith('csrftoken'))?.split('=')[1];
+        }
+        
+        function loadSchedule(batchId) {
+            console.log("Fetching schedule for batch:", batchId);
+            $.ajax({
+                url: "{% url 'get_batch_schedule' %}",
+                type: "GET",
+                data: { batch_id: batchId },
+                success: function(response) {
+                    let scheduleHTML = `<h3><i class="bi bi-calendar-check me-2"></i>Today's Class</h3>`;
+                    
+                    if (response.class_link) {
+                        scheduleHTML += `
+                            <div class="alert alert-success mb-4">
+                                <i class="bi bi-link-45deg me-2"></i> 
+                                <strong>Join Class:</strong> 
+                                <a href="${response.class_link}" target="_blank" class="alert-link">
+                                    Click here to join
+                                </a>
+                            </div>
+                        `;
+                    } else {
+                        scheduleHTML += `
+                            <div class="alert alert-warning mb-4">
+                                <i class="bi bi-calendar-x me-2"></i> No class scheduled for today.
+                            </div>
+                        `;
+                    }
+                    
+                    scheduleHTML += `
+                        <h3><i class="bi bi-clock-history me-2"></i>Weekly Schedule</h3>
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    if (response.schedule.length > 0) {
+                        response.schedule.forEach(item => {
+                            scheduleHTML += `
+                                <tr>
+                                    <td>${item.day}</td>
+                                    <td>${item.timefrom}</td>
+                                    <td>${item.timeto}</td>
+                                </tr>
+                            `;
+                        });
+                    } else {
+                        scheduleHTML += `
+                            <tr>
+                                <td colspan="3" class="text-muted py-3">
+                                    <i class="bi bi-info-circle me-2"></i> No schedule available
+                                </td>
+                            </tr>
+                        `;
+                    }
+                    
+                    scheduleHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    $("#schedule-container").html(scheduleHTML);
+                },
+                error: function() {
+                    $("#schedule-container").html(`
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i> Failed to load schedule. Please try again.
+                        </div>
+                    `);
+                }
+            });
+        }
+        
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("active");
+        }
+    </script>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

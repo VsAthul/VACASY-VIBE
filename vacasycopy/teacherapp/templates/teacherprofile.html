@@ -1,0 +1,209 @@
+{% extends 'teacherhome.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+    <div class="profile-header text-center mb-5">
+        <h2 class="mb-3">Update Your Profile</h2>
+        <p class="text-muted">Keep your information current for better student engagement</p>
+        
+        <!-- Display Teacher's Photo -->
+        <div class="profile-img-container">
+            {% if profile_form.instance.photo %}
+                <img src="{{ profile_form.instance.photo.url }}" alt="Profile Picture" class="profile-img">
+            {% else %}
+                <img src="{% static 'default_profile.png' %}" alt="Default Profile Picture" class="profile-img">
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="profile-form">
+        {% csrf_token %}
+
+        <div class="card profile-section mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-person-fill me-2"></i>Profile Information</h4>
+            </div>
+            <div class="card-body">
+                {{ profile_form.as_p }}
+            </div>
+        </div>
+
+        <div class="card fee-section mb-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-cash-coin me-2"></i>Fee Information</h4>
+            </div>
+            <div class="card-body">
+                {{ fee_form.as_p }}
+                <nb> NB: 100Rs/student is taken during student enrollment. </nb>
+            </div>
+        </div>
+
+        <div class="card location-section mb-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="bi bi-geo-alt-fill me-2"></i>Location Information</h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="latitude" class="form-label">Latitude</label>
+                    <input type="text" id="latitude" name="latitude" class="form-control" 
+                           value="{{ location_form.instance.latitude|default:'' }}" required readonly>
+                </div>
+                <div class="mb-3">
+                    <label for="longitude" class="form-label">Longitude</label>
+                    <input type="text" id="longitude" name="longitude" class="form-control" 
+                           value="{{ location_form.instance.longitude|default:'' }}" required readonly>
+                </div>
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle-fill me-2"></i>Your location is automatically detected for student convenience.
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg px-4">
+                <i class="bi bi-save-fill me-2"></i>Update Profile
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    nb{
+        color:rgb(212, 19, 16);
+    }
+    .container {
+        max-width: 800px;
+        padding: 20px;
+    }
+
+    .profile-header h2 {
+        color: #2c3e50;
+        font-weight: 700;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .profile-img-container {
+        margin: 0 auto 20px;
+        width: 180px;
+        height: 180px;
+        position: relative;
+    }
+
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #3498db;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .profile-img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+
+    .card-header {
+        padding: 15px 20px;
+        font-weight: 600;
+    }
+
+    .card-body {
+        padding: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #34495e;
+        margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #3498db;
+        border: none;
+        padding: 12px 30px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+        transform: translateY(-2px);
+    }
+
+    .alert-info {
+        background-color: #e8f4fc;
+        border-color: #d1e7f9;
+        color: #2c3e50;
+    }
+
+    /* Form field styling */
+    p {
+        margin-bottom: 1.5rem;
+    }
+
+    input[type="file"] {
+        padding: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+    }
+</style>
+
+<!-- JavaScript to Auto-Fill Location -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    document.getElementById("latitude").value = position.coords.latitude;
+                    document.getElementById("longitude").value = position.coords.longitude;
+                    console.log("Latitude: " + position.coords.latitude + ", Longitude: " + position.coords.longitude);
+                },
+                function (error) {
+                    console.error("Error getting location: ", error);
+                    alert("Unable to fetch location. Please enable location services.");
+                }
+            );
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,414 @@
+2025-03-31 10:54:59,874 - django.utils.autoreload - INFO - D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\teacherapp\views.py changed, reloading.
+2025-03-31 10:54:59,874 - teacherapp.views - INFO - Attendance system resources cleaned up
+2025-03-31 11:02:40,035 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:02:40,117 - teacherapp.views - ERROR - Face encoding error for childathul: Unsupported image type, must be 8bit gray or RGB image.
+2025-03-31 11:02:40,117 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:02:40,277 - teacherapp.views - ERROR - Face encoding error for athulfriend: Unsupported image type, must be 8bit gray or RGB image.
+2025-03-31 11:02:40,277 - teacherapp.views - INFO - Loaded 0 faces for batch 16
+2025-03-31 11:02:40,277 - teacherapp.views - WARNING - No valid face encodings found
+2025-03-31 11:02:46,617 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:02:46,632 - teacherapp.views - ERROR - Face encoding error for childathul: Unsupported image type, must be 8bit gray or RGB image.
+2025-03-31 11:02:46,632 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:02:46,798 - teacherapp.views - ERROR - Face encoding error for athulfriend: Unsupported image type, must be 8bit gray or RGB image.
+2025-03-31 11:02:46,798 - teacherapp.views - INFO - Loaded 0 faces for batch 16
+2025-03-31 11:02:46,814 - teacherapp.views - WARNING - No valid face encodings found
+2025-03-31 11:03:00,231 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:03:00,264 - teacherapp.views - ERROR - Face encoding error for childathul: Unsupported image type, must be 8bit gray or RGB image.
+2025-03-31 11:03:00,264 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:03:00,414 - teacherapp.views - ERROR - Face encoding error for athulfriend: Unsupported image type, must be 8bit gray or RGB image.
+2025-03-31 11:03:00,414 - teacherapp.views - INFO - Loaded 0 faces for batch 16
+2025-03-31 11:03:00,429 - teacherapp.views - WARNING - No valid face encodings found
+2025-03-31 11:08:57,557 - django.request - WARNING - Not Found: /img/favicon.ico
+2025-03-31 11:08:59,379 - django.request - WARNING - Not Found: /login/img/favicon.ico
+2025-03-31 11:09:19,386 - django.request - WARNING - Not Found: /favicon.ico
+2025-03-31 11:16:49,294 - teacherapp.views - INFO - Attendance system resources cleaned up
+2025-03-31 11:40:12,179 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:40:13,577 - teacherapp.views - INFO - Successfully processed face for childathul
+2025-03-31 11:40:13,577 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:40:20,043 - teacherapp.views - INFO - Successfully processed face for athulfriend
+2025-03-31 11:40:20,043 - teacherapp.views - INFO - Loaded 2 faces for batch 16
+2025-03-31 11:40:20,043 - teacherapp.views - INFO - Attendance started for batch 16
+2025-03-31 11:40:21,079 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:22,094 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:22,094 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:23,101 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:24,059 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:24,106 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:24,937 - teacherapp.views - INFO - Camera initialized successfully (index 0)
+2025-03-31 11:40:26,067 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:26,129 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:27,141 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:28,067 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:28,145 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:29,150 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:30,058 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:30,152 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:31,167 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:32,068 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:32,178 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:33,193 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:34,063 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:34,196 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:35,205 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:36,060 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:36,217 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:37,222 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:38,064 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:38,236 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:39,237 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:40,061 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:40,250 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:41,266 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:42,080 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:42,268 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:43,269 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:44,064 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:44,282 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:45,289 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:46,063 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:46,298 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:47,299 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:48,087 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:48,310 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:49,319 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:50,072 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:50,320 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:51,336 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:52,087 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:52,337 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:53,344 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:54,074 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:54,355 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:55,362 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:56,077 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:56,364 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:57,366 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:58,065 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:40:58,371 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:40:59,387 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:00,069 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:00,400 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:01,410 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:02,084 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:02,419 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:03,429 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:04,063 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:04,438 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:05,440 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:06,057 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:06,454 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:07,455 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:08,073 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:08,462 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:08,462 - teacherapp.views - INFO - Frame generation stopped
+2025-03-31 11:41:08,850 - teacherapp.views - INFO - Camera released successfully
+2025-03-31 11:41:09,261 - teacherapp.views - ERROR - Error getting batch details: 'NoneType' object has no attribute 'objects'
+2025-03-31 11:41:14,873 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:41:16,270 - teacherapp.views - INFO - Successfully processed face for childathul
+2025-03-31 11:41:16,270 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:41:23,152 - teacherapp.views - INFO - Successfully processed face for athulfriend
+2025-03-31 11:41:23,168 - teacherapp.views - INFO - Loaded 2 faces for batch 16
+2025-03-31 11:41:23,168 - teacherapp.views - INFO - Attendance started for batch 16
+2025-03-31 11:41:24,218 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:25,202 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:25,219 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:26,233 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:26,685 - teacherapp.views - INFO - Camera initialized successfully (index 0)
+2025-03-31 11:41:27,185 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:28,151 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:29,152 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:29,185 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:30,168 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:31,185 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:31,185 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:32,201 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:33,188 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:33,216 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:34,219 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:35,192 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:35,232 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:36,251 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:37,184 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:37,267 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:38,284 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:39,185 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:39,300 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:40,301 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:41,186 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:41:41,316 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:42,286 - teacherapp.views - INFO - Camera released successfully
+2025-03-31 11:41:42,332 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:41:42,350 - teacherapp.views - INFO - Frame generation stopped
+2025-03-31 11:41:42,440 - teacherapp.views - ERROR - Error getting batch details: 'NoneType' object has no attribute 'objects'
+2025-03-31 11:44:20,738 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:44:22,165 - teacherapp.views - INFO - Successfully processed face for childathul
+2025-03-31 11:44:22,181 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:44:28,964 - teacherapp.views - INFO - Successfully processed face for athulfriend
+2025-03-31 11:44:28,964 - teacherapp.views - INFO - Loaded 2 faces for batch 16
+2025-03-31 11:44:28,964 - teacherapp.views - INFO - Attendance started for batch 16
+2025-03-31 11:44:30,000 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:31,013 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:31,265 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:44:32,021 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:32,973 - teacherapp.views - INFO - Camera initialized successfully (index 0)
+2025-03-31 11:44:33,470 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:44:34,508 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:34,994 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:44:35,510 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:36,526 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:37,245 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:44:37,542 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:38,551 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:39,244 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:44:39,556 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:40,561 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:41,182 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:44:41,579 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:42,581 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:42,993 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:44:43,594 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:44,599 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:45,606 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:46,612 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:47,622 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:48,638 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:49,652 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:50,657 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:51,671 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:52,671 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:53,681 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:54,687 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:55,699 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:56,700 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:57,714 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:58,719 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:44:59,727 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:00,727 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:01,742 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:02,747 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:03,751 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:04,755 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:05,759 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:06,770 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:07,771 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:08,774 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:09,790 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:10,798 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:11,803 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:12,806 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:13,809 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:14,822 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:15,825 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:16,840 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:17,856 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:18,857 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:19,874 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:20,887 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:21,896 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:22,900 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:22,900 - teacherapp.views - INFO - Frame generation stopped
+2025-03-31 11:45:22,947 - teacherapp.views - INFO - Camera released successfully
+2025-03-31 11:45:23,240 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:45:24,538 - teacherapp.views - INFO - Successfully processed face for childathul
+2025-03-31 11:45:24,538 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:45:30,603 - teacherapp.views - INFO - Successfully processed face for athulfriend
+2025-03-31 11:45:30,603 - teacherapp.views - INFO - Loaded 2 faces for batch 16
+2025-03-31 11:45:30,603 - teacherapp.views - INFO - Attendance started for batch 16
+2025-03-31 11:45:31,636 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:32,623 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:32,652 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:33,669 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:33,987 - teacherapp.views - INFO - Camera initialized successfully (index 0)
+2025-03-31 11:45:34,623 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:35,103 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:36,119 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:36,620 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:37,136 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:38,153 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:38,620 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:39,154 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:40,169 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:40,620 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:41,187 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:42,202 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:42,619 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:43,219 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:44,234 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:44,620 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:45,236 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:46,237 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:46,622 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:47,254 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:48,268 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:48,625 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:49,270 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:50,286 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:45:50,288 - teacherapp.views - INFO - Frame generation stopped
+2025-03-31 11:45:50,619 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:45:51,652 - teacherapp.views - INFO - Camera released successfully
+2025-03-31 11:45:51,785 - teacherapp.views - ERROR - Error getting batch details: 'NoneType' object has no attribute 'objects'
+2025-03-31 11:48:53,246 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:48:54,611 - teacherapp.views - INFO - Successfully processed face for childathul
+2025-03-31 11:48:54,611 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:49:00,710 - teacherapp.views - INFO - Successfully processed face for athulfriend
+2025-03-31 11:49:00,710 - teacherapp.views - INFO - Loaded 2 faces for batch 16
+2025-03-31 11:49:00,710 - teacherapp.views - INFO - Attendance started for batch 16
+2025-03-31 11:49:01,747 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:02,755 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:03,760 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:04,581 - teacherapp.views - INFO - Camera initialized successfully (index 0)
+2025-03-31 11:49:05,695 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:06,704 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:07,713 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:08,716 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:09,726 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:10,730 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:11,737 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:12,742 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:13,746 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:14,751 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:15,755 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:16,758 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:17,763 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:18,767 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:19,777 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:20,791 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:21,807 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:22,821 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:23,827 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:24,830 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:25,840 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:25,842 - teacherapp.views - INFO - Frame generation stopped
+2025-03-31 11:49:26,251 - teacherapp.views - INFO - Camera released successfully
+2025-03-31 11:49:26,458 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 11:49:27,773 - teacherapp.views - INFO - Successfully processed face for childathul
+2025-03-31 11:49:27,773 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 11:49:33,706 - teacherapp.views - INFO - Successfully processed face for athulfriend
+2025-03-31 11:49:33,706 - teacherapp.views - INFO - Loaded 2 faces for batch 16
+2025-03-31 11:49:33,706 - teacherapp.views - INFO - Attendance started for batch 16
+2025-03-31 11:49:34,722 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:35,723 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:35,723 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:36,738 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:37,039 - teacherapp.views - INFO - Camera initialized successfully (index 0)
+2025-03-31 11:49:37,723 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:38,456 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:39,472 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:39,725 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:40,488 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:41,505 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:41,722 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:42,509 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:43,522 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:43,722 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:44,537 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:45,538 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:45,723 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:46,540 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:47,541 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:48,245 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:48,543 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:49,545 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:50,255 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:50,571 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:51,581 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:52,250 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:52,585 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:53,601 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:54,232 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:54,620 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:55,625 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:56,247 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:56,636 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:57,651 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:58,242 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:49:58,656 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:49:59,659 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:00,504 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:00,704 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:01,715 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:02,250 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:02,718 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:03,721 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:04,234 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:04,732 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:05,735 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:06,235 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:06,748 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:07,753 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:08,239 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:08,758 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:09,764 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:10,247 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:10,764 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:11,767 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:12,240 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:12,780 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:13,785 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:14,238 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:14,786 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:15,792 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:15,893 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:16,802 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:17,720 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:17,804 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:18,816 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:19,730 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 11:50:19,834 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:20,854 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:21,869 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:22,882 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:23,884 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:24,892 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:25,900 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:26,903 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:27,909 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:28,917 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:29,934 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:30,949 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:31,967 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:32,972 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:33,977 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:34,981 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:35,985 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:36,994 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:37,999 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:39,005 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:40,009 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:41,013 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:42,021 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:43,035 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:44,037 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:45,042 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:46,051 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 11:50:46,051 - teacherapp.views - INFO - Frame generation stopped
+2025-03-31 12:07:12,972 - teacherapp.views - INFO - Processing image for childathul at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/ATHUL_-_CHILD.JPG
+2025-03-31 12:07:14,462 - teacherapp.views - INFO - Successfully processed face for childathul
+2025-03-31 12:07:14,462 - teacherapp.views - INFO - Processing image for athulfriend at D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\media/child_image/WhatsApp_Image_2025-03-28_at_3.44.24_PM.jpeg
+2025-03-31 12:07:20,970 - teacherapp.views - INFO - Successfully processed face for athulfriend
+2025-03-31 12:07:20,970 - teacherapp.views - INFO - Loaded 2 faces for batch 16
+2025-03-31 12:07:20,970 - teacherapp.views - INFO - Attendance started for batch 16
+2025-03-31 12:07:22,053 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:22,993 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 12:07:23,069 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:24,085 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:24,990 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 12:07:25,087 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:25,386 - teacherapp.views - INFO - Camera initialized successfully (index 0)
+2025-03-31 12:07:26,520 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:26,989 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 12:07:27,537 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:28,538 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:28,988 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 12:07:29,552 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:30,556 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:30,987 - django.request - WARNING - Not Found: /attendance_status/
+2025-03-31 12:07:31,568 - teacherapp.views - WARNING - Frame queue empty
+2025-03-31 12:07:31,568 - teacherapp.views - INFO - Frame generation stopped
+2025-03-31 12:07:31,952 - teacherapp.views - INFO - Camera released successfully
+2025-03-31 12:07:32,143 - teacherapp.views - ERROR - Error getting batch details: name 'Batch' is not defined
+2025-03-31 12:07:35,428 - teacherapp.views - ERROR - Error getting batch details: name 'Batch' is not defined
+2025-03-31 12:10:20,783 - django.utils.autoreload - INFO - D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\teacherapp\views.py changed, reloading.
+2025-03-31 12:10:20,783 - teacherapp.views - INFO - Attendance system resources cleaned up
+2025-03-31 12:10:38,645 - django.utils.autoreload - INFO - D:\vacasy vibe with ai\copyvacasyvibe\vacasycopy\teacherapp\views.py changed, reloading.
+2025-03-31 12:10:38,648 - teacherapp.views - INFO - Attendance system resources cleaned up

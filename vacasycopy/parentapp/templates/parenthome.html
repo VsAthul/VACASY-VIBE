@@ -1,0 +1,634 @@
+{% extends 'parentnav.html' %}
+{% load static %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #e74c3c;
+        --light-color: #f8f9fa;
+        --dark-color: #343a40;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+        position: relative;
+        height: 80vh;
+        overflow: hidden;
+    }
+    
+    .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.7);
+    }
+    
+    .hero-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        width: 100%;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-btn {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        margin: 0 10px;
+        transition: all 0.3s;
+    }
+    
+    .hero-btn-primary {
+        background-color: var(--secondary-color);
+        border: none;
+    }
+    
+    .hero-btn-primary:hover {
+        background-color: #2980b9;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .hero-btn-secondary {
+        background-color: transparent;
+        border: 2px solid white;
+    }
+    
+    .hero-btn-secondary:hover {
+        background-color: rgba(255,255,255,0.2);
+        transform: translateY(-3px);
+    }
+    
+    /* Activities Section */
+    .section-title {
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 3rem;
+        position: relative;
+        text-align: center;
+    }
+    
+    .section-title:after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--secondary-color);
+    }
+    
+    .activity-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.3s;
+        margin-bottom: 2rem;
+        background: #fdf6e3;
+    }
+    
+    .activity-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    
+    .activity-header {
+        padding: 1.5rem;
+    }
+    
+    .activity-body {
+        padding: 2rem;
+    }
+    
+    .activity-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Call to Action */
+    .cta-section {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 5rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .cta-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    
+    .cta-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    
+    .cta-list li {
+        margin-bottom: 1rem;
+        position: relative;
+        padding-left: 2rem;
+    }
+    
+    .cta-list li:before {
+        content: '\f00c';
+        font-family: 'bootstrap-icons';
+        position: absolute;
+        left: 0;
+        color: var(--secondary-color);
+    }
+    
+    .cta-btn {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        background-color: white;
+        color: var(--primary-color);
+        transition: all 0.3s;
+    }
+    
+    .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Testimonials */
+    .testimonial-section {
+        background-color: var(--light-color);
+        padding: 5rem 0;
+    }
+    
+    .testimonial-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        height: 100%;
+    }
+    
+    .testimonial-text {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+    }
+    
+    .author-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+        
+        .hero-btn {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <img src="{% static 'mainstyle/img/parentwallpaper.jpg' %}" alt="Happy children learning" class="hero-image">
+    <div class="hero-content">
+        <h1 class="hero-title">Unlock Your Child's Potential</h1>
+        <p class="hero-subtitle">Discover engaging courses and activities designed to inspire young minds</p>
+        <div class="d-flex justify-content-center flex-wrap">
+            <a href="{% url 'loadcourses' %}" class="btn hero-btn hero-btn-primary">
+                <i class="bi bi-book me-2"></i> Browse Courses
+            </a>
+            <a href="{% url 'add_child' %}" class="btn hero-btn hero-btn-secondary">
+                <i class="bi bi-pencil-square me-2"></i> Enroll Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Activities Section -->
+<section class="container py-5 my-5">
+    <h2 class="section-title">Current Activities</h2>
+    
+    <div class="row">
+        <div class="col-lg-6">
+            <div id="activityCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    {% for act in activity %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <div class="activity-card">
+                            <div class="activity-header">
+                                <h3>{{ act.title }}</h3>
+                            </div>
+                            <div class="activity-body">
+                                <div class="activity-meta">
+                                    <span><i class="bi bi-telephone me-2"></i>{{ act.contact_no }}</span>
+                                    <span><i class="bi bi-calendar me-2"></i>{{ act.posted_on|date:"F d, Y" }}</span>
+                                </div>
+                                <p>{{ act.description }}</p>
+                                <p class="mb-0"><i class="bi bi-envelope me-2"></i>{{ act.email }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="carousel-item active">
+                        <div class="activity-card">
+                            <div class="activity-body text-center py-4">
+                                <i class="bi bi-info-circle" style="font-size: 2rem;"></i>
+                                <h4 class="mt-3">No Activities</h4>
+                                <p>No updates available at the moment.</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#activityCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#activityCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <img src="{% static 'mainstyle/img/about-1.jpg' %}" alt="Children learning" class="img-fluid rounded shadow-lg" style="max-height: 300px;">
+                </div>
+                <div class="col-md-6">
+                    <img src="{% static 'mainstyle/img/about-2.jpg' %}" alt="Happy child" class="img-fluid rounded shadow-lg mb-3" style="max-height: 200px;">
+                </div>
+                <div class="col-md-6">
+                    <img src="{% static 'mainstyle/img/about-3.jpg' %}" alt="Creative activity" class="img-fluid rounded shadow-lg mb-3" style="max-height: 200px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="{% static 'mainstyle/img/call-to-action.jpg' %}" alt="Teacher with students" class="img-fluid rounded shadow-lg">
+            </div>
+            <div class="col-lg-6 cta-content">
+                <h2 class="cta-title">Become a Teacher</h2>
+                <ul class="cta-list">
+                    <li>Inspire young minds and shape the future</li>
+                    <li>Join our community of passionate educators</li>
+                    <li>Flexible teaching opportunities</li>
+                    <li>Make a lasting impact on children's lives</li>
+                </ul>
+                <a href="{% url 'teacherreg' %}" class="btn cta-btn mt-3">
+                    <i class="bi bi-person-plus me-2"></i> Join Our Team
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Classes Section - Kept Exactly the Same -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Our Classes</h1>
+            <p>Discover engaging classes designed to inspire creativity and build essential skills. Unlock your child's potential with expert-led learning experiences.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-50 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{% static 'mainstyle/img/classes-1.jpg' %}" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="{% url 'loadcourses' %}">Art & Drawing</a>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle flex-shrink-0" src="{% static 'mainstyle/img/user.jpg' %}" alt="" style="width: 45px; height: 45px;">
+                                <div class="ms-3">
+                                    <h6 class="text-primary mb-1">Jhon Doe</h6>
+                                    <small>Teacher</small>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white rounded-pill py-2 px-3">Rs 3000</span>
+                        </div>
+                        <div class="row g-1">
+                            <div class="col-4">
+                                <div class="border-top border-3 border-primary pt-2">
+                                    <h6 class="text-primary mb-1">Age:</h6>
+                                    <small>3-10 Years</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-success pt-2">
+                                    <h6 class="text-success mb-1">Time:</h6>
+                                    <small>9-10 AM</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-warning pt-2">
+                                    <h6 class="text-warning mb-1">Capacity:</h6>
+                                    <small>30 Kids</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-50 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{% static 'mainstyle/img/classes-2.jpg' %}" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="{% url 'loadcourses' %}">Color Management</a>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle flex-shrink-0" src="{% static 'mainstyle/img/usr1.png' %}" alt="" style="width: 45px; height: 45px;">
+                                <div class="ms-3">
+                                    <h6 class="text-primary mb-1">Robert</h6>
+                                    <small>Teacher</small>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white rounded-pill py-2 px-3">Rs 500</span>
+                        </div>
+                        <div class="row g-1">
+                            <div class="col-4">
+                                <div class="border-top border-3 border-primary pt-2">
+                                    <h6 class="text-primary mb-1">Age:</h6>
+                                    <small>3-5 Years</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-success pt-2">
+                                    <h6 class="text-success mb-1">Time:</h6>
+                                    <small>9-10 AM</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-warning pt-2">
+                                    <h6 class="text-warning mb-1">Capacity:</h6>
+                                    <small>30 Kids</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-50 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{% static 'mainstyle/img/classes-3.jpg' %}" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="{% url 'loadcourses' %}">Athletic & Dance</a>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle flex-shrink-0" src="{% static 'mainstyle/img/usr2.png' %}" alt="" style="width: 45px; height: 45px;">
+                                <div class="ms-3">
+                                    <h6 class="text-primary mb-1">Zoro</h6>
+                                    <small>Teacher</small>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white rounded-pill py-2 px-3">Rs 1200</span>
+                        </div>
+                        <div class="row g-1">
+                            <div class="col-4">
+                                <div class="border-top border-3 border-primary pt-2">
+                                    <h6 class="text-primary mb-1">Age:</h6>
+                                    <small>8-11 Years</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-success pt-2">
+                                    <h6 class="text-success mb-1">Time:</h6>
+                                    <small>9-10 AM</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-warning pt-2">
+                                    <h6 class="text-warning mb-1">Capacity:</h6>
+                                    <small>30 Kids</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-50 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{% static 'mainstyle/img/classes-4.jpg' %}" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="{% url 'loadcourses' %}">Language & Speaking</a>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle flex-shrink-0" src="{% static 'mainstyle/img/usr4.png' %}" alt="" style="width: 45px; height: 45px;">
+                                <div class="ms-3">
+                                    <h6 class="text-primary mb-1">Shanks</h6>
+                                    <small>Teacher</small>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white rounded-pill py-2 px-3">Rs 2000</span>
+                        </div>
+                        <div class="row g-1">
+                            <div class="col-4">
+                                <div class="border-top border-3 border-primary pt-2">
+                                    <h6 class="text-primary mb-1">Age:</h6>
+                                    <small>5-10 Years</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-success pt-2">
+                                    <h6 class="text-success mb-1">Time:</h6>
+                                    <small>9-10 AM</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-warning pt-2">
+                                    <h6 class="text-warning mb-1">Capacity:</h6>
+                                    <small>25 Kids</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-50 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{% static 'mainstyle/img/classes-5.jpg' %}" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="{% url 'loadcourses' %}">Religion & History</a>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle flex-shrink-0" src="{% static 'mainstyle/img/usr3.png' %}" alt="" style="width: 45px; height: 45px;">
+                                <div class="ms-3">
+                                    <h6 class="text-primary mb-1">Brook</h6>
+                                    <small>Teacher</small>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white rounded-pill py-2 px-3">Rs 1000</span>
+                        </div>
+                        <div class="row g-1">
+                            <div class="col-4">
+                                <div class="border-top border-3 border-primary pt-2">
+                                    <h6 class="text-primary mb-1">Age:</h6>
+                                    <small>5-10 Years</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-success pt-2">
+                                    <h6 class="text-success mb-1">Time:</h6>
+                                    <small>9-10 AM</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-warning pt-2">
+                                    <h6 class="text-warning mb-1">Capacity:</h6>
+                                    <small>20 Kids</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-50 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="{% static 'mainstyle/img/classes-6.jpg' %}" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="{% url 'loadcourses' %}">General Knowledge</a>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle flex-shrink-0" src="{% static 'mainstyle/img/usr5.png' %}" alt="" style="width: 45px; height: 45px;">
+                                <div class="ms-3">
+                                    <h6 class="text-primary mb-1">Franky</h6>
+                                    <small>Teacher</small>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white rounded-pill py-2 px-3">Rs 1500</span>
+                        </div>
+                        <div class="row g-1">
+                            <div class="col-4">
+                                <div class="border-top border-3 border-primary pt-2">
+                                    <h6 class="text-primary mb-1">Age:</h6>
+                                    <small>3-10 Years</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-success pt-2">
+                                    <h6 class="text-success mb-1">Time:</h6>
+                                    <small>9-10 AM</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-top border-3 border-warning pt-2">
+                                    <h6 class="text-warning mb-1">Capacity:</h6>
+                                    <small>30 Kids</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<section class="testimonial-section">
+    <div class="container">
+        <h2 class="section-title">What Parents Say</h2>
+        <p class="text-center mb-5">Hear from families who have experienced the Vacasy Vibe difference</p>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Vacasy Vibe has transformed my child's learning experience. The engaging activities and caring teachers make all the difference."</p>
+                    <div class="testimonial-author">
+                        <img src="{% static 'mainstyle/img/testimonial-1.jpg' %}" alt="Client" class="author-img">
+                        <div>
+                            <h5>Celina</h5>
+                            <p class="text-muted mb-0">Dermatologist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"My daughter looks forward to her classes every day. The platform is so easy to use and the progress she's made is remarkable."</p>
+                    <div class="testimonial-author">
+                        <img src="{% static 'mainstyle/img/testimonial-2.jpg' %}" alt="Client" class="author-img">
+                        <div>
+                            <h5>George</h5>
+                            <p class="text-muted mb-0">Business Analyst</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a busy parent, I appreciate how Vacasy Vibe makes quality education accessible and convenient for my children."</p>
+                    <div class="testimonial-author">
+                        <img src="{% static 'mainstyle/img/testimonial-3.jpg' %}" alt="Client" class="author-img">
+                        <div>
+                            <h5>Ramesh</h5>
+                            <p class="text-muted mb-0">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

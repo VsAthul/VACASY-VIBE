@@ -1,0 +1,75 @@
+{% extends 'indexnav.html' %}
+{% load static %}
+{% block content %}
+    <!-- Contact Us Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h1 class="mb-3">Contact Vacasy Vibe</h1>
+                <p>We’re here to help! Reach out with any questions, feedback, or inquiries—we’d love to hear from you.</p>
+            </div>
+            <div class="row g-5">
+                <!-- Contact Form -->
+                <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="bg-light rounded p-5">
+                        <h2 class="mb-4">Send Us a Message</h2>
+                        <form method="post" action="{% url 'contact' %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                                        <label for="name">Your Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+                                        <label for="email">Your Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject" required>
+                                        <label for="subject">Subject</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="message" name="message" placeholder="Message" style="height: 150px" required></textarea>
+                                        <label for="message">Message</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button  class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- Contact Details -->
+                <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="bg-light rounded p-5 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h2 class="mb-4">Get in Touch</h2>
+                            <p class="mb-4"><i class="fa fa-map-marker-alt text-primary me-3"></i>Panampalam, Kottayam, Kerala</p>
+                            <p class="mb-4"><i class="fa fa-phone-alt text-primary me-3"></i>+91 7736461296</p>
+                            <p class="mb-4"><i class="fa fa-envelope text-primary me-3"></i>support@vacasyvibe.com</p>
+                        </div>
+                        <div>
+                            <h4 class="mb-3">Follow Us</h4>
+                            <div class="d-flex">
+                                <a class="btn btn-outline btn-square me-2" href="https://m.facebook.com/athul.vs.5891/"><i class="fab fa-facebook-f"></i></a>
+                           
+                            <a class="btn btn-outline btn-square me-2" href="https://www.instagram.com/athulvs2327?igsh=MWNoaHNsMHM3eWY1Mw=="><i class="fab fa-instagram"></i></a>
+                            <a class="btn btn-outline btn-square" href="https://www.linkedin.com/in/athul-vs-04a190277"><i class="fab fa-linkedin-in"></i></a>
+                       
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact Us End -->
+{% endblock %}

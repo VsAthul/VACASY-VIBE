@@ -1,0 +1,22 @@
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Day</th>
+            <th>Time From</th>
+            <th>Time To</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in schedule %}
+            <tr>
+                <td>{{ item.day }}</td>
+                <td>{{ item.timefrom }}</td>
+                <td>{{ item.timeto }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">No schedule available.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
